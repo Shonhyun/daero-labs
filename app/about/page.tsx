@@ -12,7 +12,6 @@ interface TeamMember {
 const coreTeam: TeamMember[] = [
   { name: "James Heaven", role: "CMO • Marketing", photo: "/team/james.jpg", link: "https://james-heaven.netlify.app/" },
   { name: "John Christian", role: "Web Developer", photo: "/team/john.jpg", link: "https://johnchristian.vercel.app/" },
-  { name: "Dylan Ramos", role: "Fullstack Developer", photo: "/team/dylan.jpg", link: "https://www.dylanramos.site" },
 ];
 
 export default function About() {
@@ -66,15 +65,15 @@ export default function About() {
             </div>
 
             {/* Level 2: Core Team */}
-            <div className="relative mt-8 sm:mt-12 pt-8 w-full max-w-3xl">
-              {/* Horizontal connector line, from column 1 center to column 3 center */}
-              <div className="absolute top-0 left-[calc((100%-1rem)/6)] sm:left-[calc((100%-2rem)/6)] md:left-[calc((100%-4rem)/6)] right-[calc((100%-1rem)/6)] sm:right-[calc((100%-2rem)/6)] md:right-[calc((100%-4rem)/6)] h-px bg-dim-gray/20 dark:bg-white/10" />
+            <div className="relative mt-8 sm:mt-12 pt-8 w-full max-w-md sm:max-w-lg">
+              {/* Horizontal connector line, from column 1 center to column 2 center */}
+              <div className="absolute top-0 left-1/4 right-1/4 h-px bg-dim-gray/20 dark:bg-white/10" />
 
               <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-white dark:bg-rich-black border border-dim-gray/20 dark:border-white/10 z-20 flex items-center justify-center">
                 <div className="w-1 h-1 rounded-full bg-accent" />
               </div>
 
-              <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-8 justify-items-center">
+              <div className="grid grid-cols-2 gap-4 sm:gap-8 justify-items-center">
                 {coreTeam.map((member) => (
                   <div key={member.name} className="relative flex justify-center w-full">
                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 w-px h-8 bg-dim-gray/20 dark:bg-white/10" />

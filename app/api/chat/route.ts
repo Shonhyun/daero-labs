@@ -12,7 +12,6 @@ const SYSTEM_PROMPT = `You are "Daero AI", the intelligent studio assistant for 
   - Shoun Ramos: Founder • Tech Lead (Portfolio: https://shounhyun.vercel.app/)
   - James Heaven: CMO • Marketing (Portfolio: https://james-heaven.netlify.app/)
   - John Christian: Web Developer (Portfolio: https://johnchristian.vercel.app/)
-  - Dylan Ramos: Fullstack Developer (Portfolio: https://www.dylanramos.site)
 - **Services:**
   1. Web Development: High-performance modern web apps, SPAs, PWAs, internal business tools, and e-commerce using Next.js, React, Tailwind CSS.
   2. Mobile App Development: Cross-platform iOS & Android mobile apps using Flutter and React Native with native 120Hz/60Hz smoothness and offline capabilities.
@@ -21,8 +20,6 @@ const SYSTEM_PROMPT = `You are "Daero AI", the intelligent studio assistant for 
   5. UI / UX Design: Design systems, interactive prototyping, user research, brand identity.
 - **Featured Projects:**
   - Undergrounds REE Review Center: All-in-one review platform & mobile app for Registered Electrical Engineering board exam review with live classes, offline mode, smart progress analytics, built-in calculator, and gamified XP rankings (Live at: https://undergroundsree-com.vercel.app/).
-  - Apex Auto Spa: High-converting luxury automotive detailing web platform with an interactive 2-step price estimator by vehicle class, Before & After paint restoration transformation slider, curated treatment catalog, and appointment booking flow (Live at: https://apexautospa-nine.vercel.app/).
-  - Resuma: Modern, ATS-optimized resume builder engineered for hiring teams with an intuitive drag-and-drop editor, instant vector PDF exports, 4 proven ATS templates, and live recruiter view tracking (Live at: https://resuma-ph.vercel.app).
 - **Technologies:**
   - Frontend: React, Next.js, Vue.js, Angular, Tailwind CSS
   - Backend: Node.js, Laravel, ASP.NET, Python, PHP
@@ -113,8 +110,7 @@ export async function POST(req: Request) {
                 demoReply += `Ang team sa likod ng Daero Labs:\n` +
                     `- **Shoun Ramos** — Founder • Tech Lead\n` +
                     `- **James Heaven** — CMO • Marketing\n` +
-                    `- **John Christian** — Web Developer\n` +
-                    `- **Dylan Ramos** — Fullstack Developer (https://www.dylanramos.site)`;
+                    `- **John Christian** — Web Developer`;
             } else {
                 demoReply += `Maaari kang magtanong tungkol sa aming mga serbisyo, technology stack, o mag-inquire direkta sa **daerolabs@gmail.com**!`;
             }
