@@ -7,243 +7,430 @@
 <meta name="description" content="Your cozy corner in Lucena City for coffee, cakes and comfort food. Starmax Building, Jasmin Street. Pre-order cakes and pastries online.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Nano Café, Lucena City">
-<meta property="og:description" content="Coffee, cakes and comfort food on Jasmin Street, Lucena.">
+<meta property="og:description" content="Coffee, cakes and comfort food on Jasmin Street, Lucena. Est. 2024.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='11' fill='%23fff'/%3E%3Cpath d='M16 5c-3 5 3 8 0 11s3 7 0 11' stroke='%23000' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --pista:#C9D6A3;
-    --pista-soft:#E4EBCF;
-    --olive:#4F5B2E;
-    --roast:#2E1C15;
-    --roast-2:#4A3127;
-    --milk:#F6F8EF;
-    --caramel:#C98A3E;
-    --berry:#D98A9C;
-    --display:"Young Serif", Georgia, serif;
-    --body:"Hanken Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
-    --wrap:1160px;
+    --black:#000;
+    --ink:#1C1A18;
+    --ink-2:#55504A;
+    --white:#fff;
+    --stone:#F1EEE9;
+    --line:#D8D2C9;
+    --bean:#5A3D2B;
+    --crema:#C9A27E;
+    --sans:"Jost", "Century Gothic", Futura, system-ui, sans-serif;
+    --wrap:1180px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{margin:0;background:var(--milk);color:var(--roast);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  img,svg{display:block}
+  svg{display:block}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-  :focus-visible{outline:3px solid var(--caramel);outline-offset:3px;border-radius:6px}
+  :focus-visible{outline:2.5px solid var(--bean);outline-offset:3px;border-radius:4px}
+  .logo{color:var(--black)}
+  .logo svg{width:100%;height:auto}
 
   /* Sample notice */
-  .notice{background:var(--roast);color:#EFE6DA;font-size:14px;text-align:center;padding:9px 16px}
-  .notice a{color:var(--pista);font-weight:600}
+  .notice{background:var(--bean);color:#F3E9DF;font-size:14.5px;text-align:center;padding:9px 16px;line-height:1.45}
+  .notice a{color:#fff;font-weight:500}
 
   /* Nav */
-  .nav{position:sticky;top:0;z-index:20;background:rgba(201,214,163,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-  .brand{font-family:var(--display);font-size:26px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px}
-  .brand small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--olive)}
-  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-  .nav ul a{text-decoration:none;font-weight:500;font-size:16px}
-  .nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px/1 var(--body);text-decoration:none;border-radius:999px;padding:15px 24px;border:2px solid var(--roast);cursor:pointer;transition:background .2s,color .2s}
-  .btn-dark{background:var(--roast);color:var(--milk)}
-  .btn-dark:hover{background:var(--roast-2);border-color:var(--roast-2)}
-  .btn-line{background:transparent;color:var(--roast)}
-  .btn-line:hover{background:var(--roast);color:var(--milk)}
-  .nav .btn{padding:11px 18px;font-size:15px}
-  @media (max-width:760px){.nav ul{display:none}}
+  .nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+  .nav.scrolled{border-bottom-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .nav .logo{width:118px;display:block}
+  .nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  .nav ul a{text-decoration:none;font-weight:400;font-size:16.5px;letter-spacing:.01em}
+  .nav ul a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  @media (max-width:860px){.nav ul{display:none}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:500 16px/1 var(--sans);letter-spacing:.02em;text-decoration:none;border-radius:999px;padding:16px 26px;border:1.5px solid var(--black);cursor:pointer;transition:background .2s,color .2s}
+  .btn svg{width:18px;height:18px}
+  .btn-black{background:var(--black);color:var(--white)}
+  .btn-black:hover{background:var(--bean);border-color:var(--bean)}
+  .btn-line{background:transparent;color:var(--black)}
+  .btn-line:hover{background:var(--black);color:var(--white)}
+  .nav .btn{padding:12px 20px;font-size:15px}
+  .on-dark .btn-line{border-color:#fff;color:#fff}
+  .on-dark .btn-line:hover{background:#fff;color:#000}
+  .on-dark .btn-white{background:#fff;color:#000;border-color:#fff}
+  .on-dark .btn-white:hover{background:var(--crema);border-color:var(--crema)}
 
   /* Hero */
-  .hero{background:var(--pista);padding:40px 0 0;overflow:hidden}
-  .wordmark{font-family:var(--display);font-weight:400;line-height:.82;letter-spacing:-.05em;font-size:clamp(120px,25vw,330px);margin:0;display:flex;align-items:flex-end}
-  .wordmark .cup{width:.84em;height:.84em;margin-left:.02em;margin-bottom:.01em;flex:none}
-  .hero-row{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;padding:36px 0 64px}
-  .hero h1.sr{position:absolute;left:-9999px}
-  .lede{font-family:var(--display);font-size:clamp(26px,3.2vw,38px);line-height:1.2;margin:0;max-width:18ch}
-  .hero-side p{margin:0 0 22px;max-width:40ch}
+  .hero{padding:64px 0 0;text-align:center}
+  .hero .logo{width:min(640px,86vw);margin:0 auto}
+  .hero h1{font-weight:300;font-size:clamp(30px,4.2vw,50px);line-height:1.15;letter-spacing:-.01em;margin:44px auto 0;max-width:24ch}
+  .hero .sub{max-width:50ch;margin:18px auto 30px;color:var(--ink-2)}
   .actions{display:flex;flex-wrap:wrap;gap:12px}
-  .facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:15px;font-weight:500;color:var(--olive)}
-  .facts span{display:inline-flex;align-items:center;gap:7px}
-  .facts svg{width:16px;height:16px}
-  @media (max-width:860px){.hero-row{grid-template-columns:1fr;gap:24px}}
+  .hero .actions{justify-content:center}
+  .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;font-size:15.5px;color:var(--ink-2)}
+  .facts span{display:inline-flex;align-items:center;gap:8px}
+  .facts svg{width:17px;height:17px}
 
-  /* Latte art draw-in, the one motion moment */
-  .art{stroke-dasharray:420;stroke-dashoffset:420;animation:pour 2.2s .3s cubic-bezier(.6,.1,.2,1) forwards}
-  .art-fill{opacity:0;animation:fade .8s 2s forwards}
-  @keyframes pour{to{stroke-dashoffset:0}}
-  @keyframes fade{to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){.art{animation:none;stroke-dashoffset:0}.art-fill{animation:none;opacity:1}}
+  /* Counter shelf: the one load sequence */
+  .counter{margin-top:64px;position:relative}
+  .shelf,.counter-front .inner{display:grid;grid-template-columns:repeat(4,1fr);max-width:880px;margin:0 auto;padding:0 12px}
+  .shelf{align-items:end}
+  .drink{display:flex;flex-direction:column;align-items:center;gap:0;text-decoration:none}
+  .drink svg{width:clamp(70px,10vw,116px);height:auto;opacity:0;transform:translateY(26px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .drink:nth-child(2) svg{animation-delay:.12s}
+  .drink:nth-child(3) svg{animation-delay:.24s}
+  .drink:nth-child(4) svg{animation-delay:.36s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.drink svg{animation:none;opacity:1;transform:none}}
+  .counter-top{height:14px;background:var(--black);border-radius:3px 3px 0 0}
+  .counter-front{background:var(--stone);text-align:center}
+  .counter-front a{display:block;padding:18px 8px 22px;text-decoration:none;font-size:15.5px;line-height:1.35}
+  .counter-front a:hover{text-decoration:underline;text-underline-offset:4px}
+  .counter-front small{display:block;color:var(--ink-2);font-size:13.5px;margin-top:3px}
+  @media (max-width:560px){.counter-front a{font-size:13.5px;padding:14px 4px 18px}.counter-front small{display:none}}
 
-  /* Section heads */
-  section{scroll-margin-top:70px}
-  .sec{padding:96px 0}
-  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-  h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1.02;letter-spacing:-.02em;margin:0}
-  .sec-head p{max-width:42ch;margin:0;color:var(--roast-2)}
+  /* Generic section */
+  section{scroll-margin-top:76px}
+  .sec{padding:104px 0}
+  h2{font-weight:300;font-size:clamp(36px,4.8vw,58px);line-height:1.05;letter-spacing:-.02em;margin:0}
+  h3{font-weight:500}
+  .lead{color:var(--ink-2);max-width:46ch;margin:18px 0 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+  .sec-head .lead{margin:0}
+
+  /* Story */
+  .story{background:var(--black);color:#EDE8E2}
+  .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .story h2{color:#fff}
+  .story p{color:#CFC7BE;max-width:46ch}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #3A3632;margin-top:36px}
+  .proof div{padding:22px 16px 0 0}
+  .proof strong{display:block;font-weight:300;font-size:clamp(34px,4vw,46px);line-height:1;color:#fff}
+  .proof span{display:block;font-size:14.5px;color:#A9A097;margin-top:8px;line-height:1.4}
+  .story .logo{color:#fff;max-width:460px;width:100%;margin:0 auto}
+  .story .est{text-align:center;color:#8E857B;font-size:15px;margin-top:20px}
+  @media (max-width:900px){.story .wrap{grid-template-columns:1fr;gap:48px}.story .logo{max-width:340px}}
 
   /* Menu */
-  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
-  .tab{font:600 15px/1 var(--body);padding:12px 18px;border-radius:999px;border:2px solid var(--roast);background:transparent;color:var(--roast);cursor:pointer}
-  .tab[aria-selected="true"]{background:var(--roast);color:var(--milk)}
-  .tab:hover:not([aria-selected="true"]){background:var(--pista-soft)}
-  .menu-panel{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
-  .item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:22px 0;border-bottom:1.5px dashed #BFC7A4}
-  .item h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;margin:0}
-  .item p{grid-column:1/-1;margin:0;color:var(--roast-2);font-size:16px;max-width:46ch}
-  .tag{align-self:start;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--pista-soft);color:var(--olive);white-space:nowrap}
-  .tag.hot{background:#F3E1C6;color:#7A4E18}
-  .menu-foot{margin-top:30px;font-size:15px;color:var(--roast-2)}
-  @media (max-width:760px){.menu-panel{grid-template-columns:1fr}}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .tab{font:500 15.5px/1 var(--sans);padding:13px 20px;border-radius:999px;border:1.5px solid var(--black);background:transparent;color:var(--black);cursor:pointer;letter-spacing:.01em}
+  .tab[aria-selected="true"]{background:var(--black);color:var(--white)}
+  .tab:hover:not([aria-selected="true"]){background:var(--stone)}
+  .menu-panel{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
   .menu-panel[hidden]{display:none}
+  .item{display:grid;grid-template-columns:auto 1fr auto;gap:2px 18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+  .item .ico{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--stone);display:grid;place-items:center}
+  .item .ico svg{width:24px;height:24px}
+  .item h3{font-weight:500;font-size:20px;line-height:1.3;margin:0}
+  .item p{grid-column:2/-1;margin:0;color:var(--ink-2);font-size:16px;max-width:44ch}
+  .tag{font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;border:1px solid var(--black);white-space:nowrap}
+  .tag.dark{background:var(--black);color:#fff}
+  .menu-foot{margin-top:32px;font-size:16px;color:var(--ink-2)}
+  @media (max-width:800px){.menu-panel{grid-template-columns:1fr}}
 
-  /* Carbonara story */
-  .story{background:var(--roast);color:#F1E9DE}
-  .story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
-  .story h2{color:#FBF6EE}
-  .story p{max-width:48ch;margin:20px 0 0;color:#D9CDBE}
-  .story .btn-line{border-color:#FBF6EE;color:#FBF6EE;margin-top:30px}
-  .story .btn-line:hover{background:#FBF6EE;color:var(--roast)}
+  /* Carbonara */
+  .carb{background:var(--stone)}
+  .carb .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
   .plate{width:100%;max-width:440px;margin:0 auto}
-  @media (max-width:860px){.story .wrap{grid-template-columns:1fr;gap:32px}.plate{max-width:300px}}
+  .carb .btn{margin-top:30px}
+  @media (max-width:900px){.carb .wrap{grid-template-columns:1fr;gap:36px}.plate{max-width:300px}}
+
+  /* Reviews */
+  .reviews-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+  blockquote{margin:0;padding:34px 30px;border:1.5px solid var(--black);border-radius:26px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+  blockquote p{margin:0;font-weight:300;font-size:22px;line-height:1.4}
+  blockquote:first-child{background:var(--black);color:#fff}
+  blockquote:first-child p{font-size:clamp(26px,2.6vw,32px)}
+  blockquote footer{font-size:15px;color:var(--ink-2)}
+  blockquote:first-child footer{color:#B9B1A8}
+  .stars{display:flex;gap:3px}
+  .stars svg{width:16px;height:16px}
+  .rev-note{margin-top:22px;font-size:15px;color:var(--ink-2)}
+  @media (max-width:900px){.reviews-grid{grid-template-columns:1fr}}
+
+  /* Ways to order */
+  .ways{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--black)}
+  .way{padding:34px 28px 8px 0}
+  .way + .way{padding-left:28px;border-left:1px solid var(--line)}
+  .way svg{width:34px;height:34px;margin-bottom:18px}
+  .way h3{font-size:22px;margin:0 0 8px}
+  .way p{margin:0 0 16px;color:var(--ink-2);font-size:16.5px}
+  .way a{font-weight:500}
+  @media (max-width:800px){.ways{grid-template-columns:1fr}.way,.way + .way{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}}
 
   /* Pre-order */
-  .order{background:var(--pista-soft)}
-  .order .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
-  .steps{list-style:none;padding:0;margin:28px 0 0;counter-reset:s}
-  .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:14px 0;align-items:start}
-  .steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--roast);color:var(--milk);font-weight:700;display:grid;place-items:center;font-size:15px}
-  form{background:var(--milk);border-radius:22px;padding:32px;border:2px solid var(--roast)}
+  .order{background:var(--stone)}
+  .order .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .steps{list-style:none;padding:0;margin:32px 0 0;counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:12px 0;align-items:center}
+  .steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;border:1.5px solid var(--black);font-weight:500;display:grid;place-items:center;font-size:15px}
+  form{background:var(--white);border-radius:28px;padding:36px;border:1.5px solid var(--black)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  label{display:block;font-weight:600;font-size:15px;margin:0 0 7px}
-  .field{margin-bottom:18px}
-  input,select,textarea{width:100%;font:16px/1.4 var(--body);color:var(--roast);background:#fff;border:1.5px solid #A9B28B;border-radius:12px;padding:13px 14px}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--roast);box-shadow:0 0 0 3px rgba(201,138,62,.35)}
-  textarea{min-height:96px;resize:vertical}
+  label,.lbl{display:block;font-weight:500;font-size:15px;margin:0 0 8px}
+  .field{margin-bottom:20px}
+  input,select,textarea{width:100%;font:400 16.5px/1.4 var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--black);box-shadow:0 0 0 3px rgba(90,61,43,.18)}
+  textarea{min-height:100px;resize:vertical}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chips input{position:absolute;opacity:0;width:1px;height:1px}
-  .chips label{margin:0;font-weight:500;padding:10px 15px;border-radius:999px;border:1.5px solid #A9B28B;background:#fff;cursor:pointer}
-  .chips input:checked+label{background:var(--roast);border-color:var(--roast);color:var(--milk)}
-  .chips input:focus-visible+label{outline:3px solid var(--caramel);outline-offset:2px}
-  .form-note{font-size:14px;color:var(--roast-2);margin:14px 0 0}
-  .error{color:#9B2C1F;font-size:14px;font-weight:600;margin-top:6px;display:none}
-  .sent{display:none;text-align:left}
-  .sent h3{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 10px}
-  .sent dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0;font-size:16px}
-  .sent dt{font-weight:600}
+  .chips label{margin:0;font-weight:400;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+  .chips input:checked+label{background:var(--black);border-color:var(--black);color:#fff}
+  .chips input:focus-visible+label{outline:2.5px solid var(--bean);outline-offset:2px}
+  .form-note{font-size:14px;color:var(--ink-2);margin:14px 0 0;line-height:1.5}
+  .error{color:#9B2C1F;font-size:15px;font-weight:500;margin:0 0 14px;display:none}
+  .sent{display:none}
+  .sent .check{width:52px;height:52px;border-radius:50%;background:var(--black);display:grid;place-items:center;margin-bottom:18px}
+  .sent .check svg{width:26px;height:26px}
+  .sent h3{font-weight:300;font-size:34px;margin:0 0 8px}
+  .sent dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:22px 0 26px;font-size:16.5px;border-top:1px solid var(--line);padding-top:18px}
+  .sent dt{font-weight:500}
   .sent dd{margin:0}
-  @media (max-width:860px){.order .wrap{grid-template-columns:1fr;gap:32px}form{padding:22px}}
+  @media (max-width:900px){.order .wrap{grid-template-columns:1fr;gap:36px}form{padding:24px}}
   @media (max-width:520px){.row{grid-template-columns:1fr;gap:0}}
 
   /* Visit */
-  .visit .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:stretch}
-  .info{display:grid;gap:22px;margin-top:30px}
-  .info h3{font-size:15px;font-weight:700;margin:0 0 4px;color:var(--olive)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:stretch}
+  .info{display:grid;gap:22px;margin-top:32px}
+  .info h3{font-size:15px;font-weight:500;margin:0 0 4px;color:var(--bean)}
   .info p{margin:0}
-  .info a{font-weight:600}
-  .map{border-radius:22px;overflow:hidden;border:2px solid var(--roast);min-height:380px;background:var(--pista-soft)}
-  .map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
-  @media (max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+  .info a{font-weight:500}
+  .map{border-radius:28px;overflow:hidden;border:1.5px solid var(--black);min-height:400px;background:var(--stone)}
+  .map iframe{width:100%;height:100%;min-height:400px;border:0;display:block;filter:grayscale(1) contrast(1.05)}
+  .faq{margin-top:88px;display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-of-type{border-top:1.5px solid var(--black)}
+  summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:19px;font-weight:500;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:1.5px solid var(--black);border-bottom:1.5px solid var(--black);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+  details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details p{margin:0 0 22px;color:var(--ink-2);max-width:56ch}
+  @media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+  @media (max-width:900px){.visit-grid,.faq{grid-template-columns:1fr;gap:28px}.faq{margin-top:64px}}
+
+  /* Owner pitch */
+  .pitch{background:var(--bean);color:#F3E9DF}
+  .pitch .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+  .pitch h2{color:#fff}
+  .pitch .lead{color:#E2D3C5}
+  .pitch ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .pitch li{padding:20px 0;border-top:1px solid rgba(255,255,255,.22)}
+  .pitch li strong{display:block;font-weight:500;color:#fff;font-size:18px}
+  .pitch li span{display:block;font-size:15.5px;color:#E2D3C5;line-height:1.5;margin-top:4px}
+  .pitch .actions{margin-top:32px}
+  @media (max-width:900px){.pitch .wrap{grid-template-columns:1fr;gap:36px}.pitch ul{grid-template-columns:1fr}}
 
   /* Footer */
-  footer{background:var(--pista);padding:56px 0 34px}
-  .foot-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:end}
-  .foot-mark{font-family:var(--display);font-size:clamp(64px,10vw,120px);line-height:.85;letter-spacing:-.04em;margin:0}
-  .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
-  .foot-bottom{margin-top:38px;padding-top:18px;border-top:1.5px solid rgba(46,28,21,.25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--roast-2)}
+  .site-foot{background:var(--black);color:#CFC7BE;padding:72px 0 34px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:end}
+  .site-foot .logo{color:#fff;width:min(360px,80vw)}
+  .foot-links{display:flex;gap:26px;flex-wrap:wrap}
+  .foot-links a{text-decoration:none}
+  .foot-links a:hover{text-decoration:underline;text-underline-offset:4px}
+  .foot-bottom{margin-top:48px;padding-top:20px;border-top:1px solid #33302C;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px;color:#8E857B}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nano-logo" viewBox="0 0 2310 936">
+    <path fill="currentColor" fill-rule="evenodd" d="M40 868C39 867 38 865 39 859C39 856 39 678 39 465L39 77L41 75L44 72L83 72C112 72 122 73 124 74C125 74 129 79 133 86C136 92 140 98 142 100C150 113 154 120 160 131C162 135 166 141 168 145C170 149 173 154 175 156C176 158 179 164 181 168C184 171 186 175 186 176C186 176 187 178 188 179C190 180 191 183 192 185C193 187 194 189 195 190C195 191 197 194 198 196C200 199 203 204 204 207C211 218 217 228 220 234C222 237 224 240 225 242C226 243 229 247 231 252C233 256 236 260 237 261C237 262 239 265 241 268C247 280 253 291 256 294C257 295 258 297 258 298C258 298 259 301 261 304C263 306 265 310 267 312C270 318 280 334 292 354C294 359 298 366 301 370C303 374 306 379 306 380C307 382 310 386 312 390C314 393 317 397 318 400C319 402 321 404 321 405C322 406 325 411 327 416C330 420 333 425 333 426C334 426 335 428 336 430C337 432 341 439 346 446C350 454 354 461 355 463C356 464 357 467 358 467C359 468 360 470 361 472C362 475 365 479 366 482C368 485 372 491 374 495C376 499 379 504 380 505C381 507 383 510 384 512C386 514 387 517 388 519C390 521 393 527 397 533C405 547 407 551 410 555C411 557 415 563 417 568C420 573 423 578 423 579C424 580 427 584 430 589C432 593 436 600 438 603C440 607 443 611 443 612C444 614 446 617 447 619C449 621 450 623 450 623C450 624 451 626 452 627C455 631 457 635 464 647C465 650 468 655 470 658C478 670 479 672 480 674C481 676 484 682 488 688C492 694 496 702 497 704C500 710 506 715 507 713C508 712 508 83 507 79C507 78 508 76 509 75C511 73 511 73 523 73C531 73 535 73 536 74C537 75 538 151 538 470C538 687 538 865 538 866C538 869 533 870 521 870C510 870 509 870 506 868C505 866 504 864 504 863C504 862 503 860 502 859C501 858 498 854 496 849C494 845 490 839 489 836C483 829 474 812 474 811C474 811 473 809 471 806C469 804 468 802 468 802C468 801 457 782 453 778C452 776 450 772 449 770C446 764 443 759 442 757C441 756 438 751 435 746C433 742 430 737 429 736C428 734 426 730 424 726C421 723 417 715 414 710C411 705 408 700 408 699C408 699 407 697 406 696C405 695 403 692 401 690C397 680 395 676 393 674C392 673 390 670 389 668C388 666 385 661 383 657C381 653 378 649 377 648C377 646 374 642 372 638C370 635 367 631 366 628C361 619 359 616 357 613C355 611 354 609 354 609C354 608 350 601 344 592C342 588 333 573 330 568C326 560 321 552 318 547C317 545 315 542 315 541C314 540 312 538 311 535C310 533 307 529 306 526C304 524 302 520 301 518C300 515 298 512 297 510C295 508 294 506 294 506C294 505 293 503 292 502C289 498 277 478 275 474C275 473 272 469 271 466C269 463 265 456 262 452C259 447 255 439 252 436C250 432 247 427 246 426C246 424 244 421 243 420C241 418 240 416 240 415C240 414 239 412 237 409C236 407 232 401 230 397C227 392 223 386 221 383C219 380 217 376 217 374C216 373 213 369 211 365C209 362 205 356 203 352C201 347 197 342 196 341C194 338 193 335 190 329C190 328 187 323 185 320C182 316 180 312 180 312C180 311 179 309 178 308C176 306 174 303 173 300C172 298 169 293 167 290C164 286 162 282 162 282C162 281 161 279 159 276C157 274 154 269 152 265C150 262 145 254 142 247C138 241 134 233 132 231C131 229 129 225 128 223C126 222 123 215 120 209C116 204 113 198 111 196C110 194 104 185 96 170C95 168 93 165 92 163C91 162 90 160 90 160C90 159 89 157 87 154C85 152 84 150 84 150C84 149 83 147 82 146C80 144 79 141 78 139C77 135 73 132 71 133C69 134 69 177 69 501C69 844 69 868 67 869C66 870 62 870 54 870C44 870 42 870 40 868Z M628 868C626 866 626 866 628 862C629 859 630 856 630 855C630 854 631 850 633 847C634 844 635 839 636 836C636 833 638 828 639 826C640 824 641 820 642 816C643 812 644 808 646 805C647 803 648 800 648 797C648 795 649 791 650 788C652 785 653 781 654 777C654 774 656 769 657 767C658 765 660 760 660 757C661 753 662 749 663 747C664 745 666 741 666 738C667 735 668 731 669 729C670 727 671 722 672 719C672 715 674 710 675 709C676 707 677 703 678 700C679 693 685 676 688 669C689 666 690 662 690 660C690 658 691 654 692 652C694 649 695 644 696 641C697 637 698 632 699 629C701 626 702 622 702 620C702 619 703 616 704 613C705 611 707 607 708 603C708 599 710 594 711 592C712 589 713 585 714 583C714 580 715 576 717 573C718 570 720 565 720 562C721 559 722 555 723 553C724 551 725 547 726 544C726 541 728 536 729 533C730 530 732 525 732 522C733 519 734 515 735 513C736 511 737 507 738 503C739 500 740 495 742 493C743 490 744 486 744 484C744 482 745 478 747 474C748 471 750 466 750 463C751 461 752 458 753 456C753 454 755 449 756 444C757 440 759 435 759 433C760 431 761 428 762 426C762 423 763 420 764 418C765 416 767 411 768 406C769 402 770 397 771 395C772 394 773 390 773 388C774 386 775 381 777 378C778 375 779 371 780 369C780 366 781 362 783 359C784 356 785 351 786 348C787 344 788 340 789 338C790 336 791 331 792 327C793 324 794 319 795 317C796 316 798 311 798 308C799 304 800 300 801 299C801 298 803 294 804 290C804 286 806 281 807 279C808 277 810 273 810 269C811 266 812 262 813 260C813 258 815 253 816 249C817 244 819 239 820 238C820 236 822 232 822 229C823 226 824 222 825 220C826 218 827 214 828 212C828 209 829 205 831 202C832 199 833 194 834 190C835 187 836 183 837 181C838 179 839 174 840 171C841 167 842 162 843 160C844 158 846 154 846 151C847 148 848 144 849 142C850 141 851 137 852 133C853 130 854 125 855 122C857 118 858 114 858 112C858 111 859 107 860 104C862 101 864 96 864 92C866 83 870 74 873 73C875 72 941 72 945 73C948 74 949 76 951 80C953 83 954 88 954 91C955 94 956 98 957 99C958 101 959 105 960 109C961 112 962 117 963 119C964 121 965 125 966 129C967 133 968 137 969 138C969 140 971 144 972 148C972 152 974 157 975 159C976 161 978 166 979 170C979 173 981 178 982 180C983 182 984 185 984 187C984 189 985 193 986 196C988 199 989 203 990 207C990 210 992 215 993 217C994 219 996 224 996 227C997 231 998 235 999 237C1000 239 1002 244 1002 247C1003 250 1004 254 1006 257C1007 260 1008 265 1009 268C1009 271 1010 275 1012 278C1013 280 1014 284 1014 285C1014 286 1015 290 1017 294C1018 297 1020 302 1020 305C1021 309 1022 313 1024 316C1025 318 1026 322 1026 324C1026 326 1027 330 1029 333C1030 336 1032 341 1032 344C1033 347 1034 351 1035 353C1036 355 1037 360 1038 364C1039 367 1040 371 1041 373C1042 374 1043 378 1043 380C1044 383 1045 388 1047 391C1048 394 1049 399 1050 402C1051 406 1052 410 1053 412C1054 414 1055 419 1056 422C1056 425 1058 430 1059 431C1060 433 1061 437 1062 440C1063 443 1064 448 1066 452C1067 455 1068 459 1068 461C1068 463 1069 466 1070 469C1071 471 1073 475 1074 479C1074 482 1076 487 1077 489C1078 491 1080 496 1080 499C1081 503 1082 507 1083 509C1084 511 1085 515 1086 519C1087 523 1088 527 1089 529C1090 531 1091 535 1092 539C1093 542 1094 547 1096 550C1097 553 1098 557 1098 558C1098 560 1099 563 1100 566C1102 569 1103 574 1104 576C1104 578 1105 583 1107 586C1108 589 1110 594 1110 597C1111 600 1112 605 1114 608C1115 612 1116 616 1116 618C1117 620 1118 624 1119 626C1120 629 1121 633 1122 636C1123 640 1124 644 1125 646C1126 648 1127 652 1128 655C1128 657 1129 662 1131 664C1132 667 1133 671 1134 675C1135 678 1136 683 1137 685C1138 687 1139 691 1140 695C1141 698 1142 702 1143 704C1144 706 1146 711 1146 714C1147 717 1148 721 1149 722C1149 724 1151 728 1152 732C1152 736 1154 741 1155 744C1156 746 1157 751 1158 753C1159 756 1160 760 1161 763C1162 765 1163 770 1164 773C1165 777 1166 781 1167 783C1168 785 1170 790 1171 794C1171 797 1173 801 1174 803C1174 804 1175 808 1176 811C1176 815 1178 820 1179 822C1180 824 1182 829 1182 832C1183 835 1184 839 1185 841C1186 842 1187 847 1188 850C1189 854 1190 859 1191 861C1193 864 1194 867 1192 869C1191 870 1181 870 1155 870C1135 870 1118 870 1117 869C1116 868 1110 856 1110 854C1110 853 1109 848 1107 843C1105 838 1104 833 1104 832C1104 832 1103 828 1102 825C1100 822 1099 817 1098 814C1098 810 1096 806 1095 805C1094 803 1093 799 1092 796C1092 794 1091 789 1089 786C1088 782 1087 777 1086 774C1085 771 1084 767 1083 766C1083 764 1081 760 1080 756C1080 752 1078 747 1077 745C1076 742 1074 738 1074 734C1073 730 1071 726 1071 724C1070 722 1068 717 1068 714C1067 711 1066 708 1065 707C1065 705 1063 701 1062 697C1062 692 1060 686 1058 684C1057 681 1056 677 1056 674C1056 671 1055 669 1054 668C1052 666 1051 666 886 666L720 666L718 671C717 673 715 679 714 684C713 688 711 693 711 695C710 697 709 700 708 704C708 707 706 712 705 715C703 717 702 722 702 725C701 728 700 732 699 733C698 735 697 739 696 742C696 745 694 750 693 753C691 756 690 760 690 762C690 764 689 768 687 771C686 775 684 781 683 785C681 792 679 798 676 808C675 811 673 817 672 821C671 825 670 830 669 832C668 833 666 838 666 842C665 846 663 850 663 851C662 852 661 856 660 858C659 861 659 864 658 866C658 869 653 870 640 870C632 870 629 870 628 868Z M1285 869C1283 868 1283 848 1283 472C1283 127 1283 75 1284 74C1286 73 1297 73 1326 73C1366 73 1367 73 1370 75C1371 76 1373 78 1373 80C1374 81 1376 84 1377 86C1379 89 1380 91 1380 91C1380 92 1381 94 1383 96C1385 99 1386 101 1386 101C1386 102 1393 114 1395 116C1396 118 1398 120 1399 123C1400 125 1403 129 1404 132C1406 134 1408 139 1409 141C1411 144 1413 147 1414 149C1415 150 1416 152 1416 152C1416 153 1417 155 1419 157C1421 160 1422 162 1422 163C1422 163 1423 165 1425 167C1427 170 1428 172 1428 172C1428 173 1429 175 1431 177C1432 179 1434 182 1435 184C1436 187 1439 191 1441 195C1445 201 1447 206 1457 222C1458 225 1460 228 1461 229C1462 230 1464 232 1464 234C1466 238 1472 247 1474 251C1475 252 1478 258 1481 263C1484 268 1488 274 1489 276C1490 278 1492 281 1493 284C1494 286 1495 288 1496 288C1497 289 1498 292 1500 295C1506 306 1508 310 1510 312C1511 313 1512 315 1512 316C1513 317 1515 322 1518 326C1521 331 1524 336 1524 337C1525 338 1527 342 1530 346C1532 350 1537 357 1539 362C1541 366 1544 370 1545 371C1547 373 1550 379 1554 387C1556 389 1559 395 1562 400C1565 405 1568 410 1569 412C1570 414 1573 418 1574 419C1575 421 1576 424 1577 425C1578 426 1579 429 1579 430C1580 431 1582 434 1583 436C1584 439 1586 442 1587 444C1589 446 1590 448 1590 448C1590 449 1591 451 1592 452C1595 456 1600 464 1605 474C1607 477 1610 481 1611 484C1615 489 1623 503 1626 508C1627 510 1628 513 1629 514C1630 515 1632 518 1633 520C1636 527 1639 532 1642 536C1643 537 1644 539 1644 540C1644 540 1645 542 1646 544C1647 545 1649 548 1650 550C1654 557 1659 565 1663 571C1664 574 1667 578 1668 580C1668 582 1670 584 1671 586C1672 587 1674 591 1676 594C1679 598 1681 603 1682 604C1684 606 1687 611 1689 616C1692 621 1695 626 1696 628C1700 634 1708 647 1710 652C1712 655 1716 662 1722 672C1724 676 1728 683 1732 688C1739 701 1741 705 1744 708C1745 710 1746 712 1746 713C1746 713 1747 714 1748 715C1752 719 1752 730 1752 394C1752 93 1752 74 1754 73C1756 71 1778 72 1780 74C1781 75 1781 161 1781 472C1781 690 1781 868 1781 869C1780 870 1754 870 1752 869C1751 868 1749 866 1748 863C1747 861 1745 857 1743 856C1742 854 1740 851 1739 849C1738 846 1734 839 1730 833C1726 827 1721 818 1719 814C1717 810 1714 806 1713 804C1712 803 1711 801 1710 799C1709 797 1708 794 1706 792C1705 791 1704 789 1704 789C1704 788 1703 786 1701 784C1696 777 1693 772 1689 764C1687 761 1685 756 1683 755C1682 753 1681 751 1681 751C1681 750 1675 739 1665 724C1664 722 1662 718 1661 717C1656 708 1648 694 1644 688C1642 685 1640 680 1638 677C1636 674 1635 671 1634 671C1634 670 1633 669 1632 667C1632 665 1630 662 1628 660C1627 658 1625 655 1625 655C1625 654 1624 652 1622 651C1621 649 1620 647 1620 646C1620 646 1618 642 1615 638C1612 633 1609 629 1609 627C1608 626 1607 623 1605 622C1604 620 1603 617 1602 615C1601 614 1600 612 1599 611C1598 610 1592 600 1585 587C1584 585 1582 581 1581 579C1578 575 1567 556 1565 553C1564 552 1562 548 1560 544C1558 540 1555 535 1554 533C1552 531 1550 526 1548 524C1546 522 1544 518 1543 515C1542 513 1539 508 1536 504C1533 500 1530 494 1529 492C1528 490 1526 485 1524 483C1523 480 1520 476 1519 474C1518 471 1516 469 1515 467C1514 466 1512 464 1511 462C1511 460 1508 456 1507 453C1497 437 1489 424 1488 422C1488 420 1487 419 1486 418C1485 418 1484 416 1483 413C1482 411 1480 408 1479 407C1477 404 1473 397 1470 391C1469 389 1468 387 1467 387C1466 386 1465 384 1463 381C1462 379 1460 374 1458 372C1456 369 1454 364 1452 361C1450 358 1448 353 1446 351C1443 347 1442 345 1439 338C1438 337 1437 334 1436 332C1435 331 1433 328 1432 326C1429 322 1428 320 1426 317C1424 315 1423 311 1421 309C1420 307 1418 302 1416 300C1414 298 1412 293 1411 291C1409 289 1407 285 1406 283C1405 281 1403 279 1402 277C1401 275 1398 270 1395 265C1392 259 1389 254 1388 252C1387 251 1386 249 1386 249C1386 248 1385 246 1383 243C1381 241 1380 239 1380 239C1380 238 1379 236 1378 234C1375 231 1369 220 1362 208C1360 205 1356 198 1354 194C1351 190 1349 186 1349 185C1349 185 1348 184 1347 183C1346 182 1345 180 1344 178C1343 176 1342 173 1341 172C1340 171 1337 166 1335 162C1333 158 1330 153 1329 152C1326 147 1322 140 1320 137C1319 133 1317 132 1314 133C1313 133 1313 175 1313 500C1313 832 1313 867 1311 868C1310 870 1307 870 1298 870C1292 870 1286 869 1285 869Z M2202 723C2202 720 2219 704 2223 704C2225 704 2228 707 2228 710C2228 713 2225 716 2216 721C2206 725 2202 726 2202 723Z M2050 724C2050 723 2044 723 2038 722C2022 721 2015 719 2010 717C2008 715 2004 714 2003 714C2001 713 1998 712 1995 710C1993 708 1990 707 1990 707C1989 707 1985 705 1980 702C1974 699 1967 693 1960 687C1946 675 1933 662 1933 661C1933 661 1931 657 1927 654C1922 648 1913 635 1908 628C1907 626 1906 623 1905 622C1904 621 1903 619 1902 618C1902 617 1900 614 1899 612C1897 609 1896 607 1896 607C1896 606 1895 604 1894 602C1892 600 1891 597 1890 594C1889 592 1888 589 1887 588C1886 587 1885 584 1884 582C1884 581 1882 577 1881 574C1879 572 1878 568 1878 567C1878 567 1877 564 1876 562C1874 557 1866 532 1866 530C1866 530 1865 525 1863 520C1862 515 1860 508 1859 504C1859 500 1857 494 1856 490C1855 487 1854 481 1854 479C1854 476 1854 471 1853 468C1849 447 1849 440 1848 400C1848 365 1848 357 1850 348C1851 337 1852 329 1854 314C1854 309 1856 303 1857 300C1858 297 1859 291 1860 287C1860 284 1861 278 1863 275C1864 272 1865 267 1865 264C1866 262 1867 256 1869 253C1871 249 1872 245 1872 244C1872 244 1873 239 1875 235C1877 231 1878 227 1878 226C1878 224 1879 222 1880 220C1882 219 1883 216 1883 215C1884 213 1890 200 1892 196C1893 195 1895 190 1898 185C1901 179 1904 174 1905 172C1906 170 1909 167 1911 164C1915 158 1927 142 1931 138C1939 127 1963 105 1968 102C1969 101 1972 100 1973 99C1977 95 1995 84 1999 83C2000 83 2003 82 2006 80C2013 76 2018 78 2028 87C2029 88 2034 92 2038 96C2043 100 2049 106 2053 110C2056 114 2061 119 2062 120C2064 122 2065 124 2065 124C2065 124 2067 127 2069 130C2071 133 2074 137 2075 140C2076 142 2078 146 2079 147C2080 149 2082 151 2082 153C2083 155 2084 158 2085 159C2086 160 2087 164 2088 166C2089 168 2090 172 2091 174C2092 175 2093 179 2094 182C2095 185 2096 190 2097 192C2098 195 2099 200 2100 205C2100 209 2101 214 2102 214C2103 216 2104 231 2105 252C2105 266 2105 271 2103 281C2102 287 2101 296 2100 300C2100 303 2099 311 2097 317C2095 323 2094 329 2094 332C2094 334 2093 339 2092 342C2091 345 2089 350 2089 352C2088 355 2086 361 2085 366C2083 371 2082 376 2082 377C2082 378 2081 382 2080 385C2078 387 2077 392 2076 396C2075 399 2074 404 2072 406C2071 409 2070 413 2070 415C2070 417 2069 420 2068 422C2067 424 2065 428 2064 431C2064 434 2062 439 2061 442C2059 444 2058 448 2058 450C2057 452 2056 456 2054 459C2053 461 2052 464 2052 465C2052 466 2051 470 2049 474C2047 478 2046 482 2046 483C2046 485 2045 488 2044 490C2042 493 2041 498 2040 501C2039 504 2038 509 2036 512C2035 515 2034 518 2034 520C2034 521 2033 526 2031 531C2029 536 2028 541 2028 542C2028 544 2027 549 2025 555C2024 560 2022 568 2022 572C2021 577 2020 585 2019 590C2017 603 2016 618 2017 628C2018 635 2019 639 2021 638C2021 637 2022 631 2022 624C2023 612 2024 608 2026 611C2027 612 2027 619 2027 626C2027 640 2027 640 2024 642C2022 643 2022 644 2022 652C2022 661 2023 665 2026 666C2026 667 2027 670 2027 673C2028 677 2029 679 2031 680C2032 682 2033 684 2034 686C2034 689 2035 691 2037 692C2038 694 2039 696 2040 698C2040 699 2041 702 2043 704C2044 706 2047 708 2048 710C2051 713 2055 722 2055 723C2055 724 2051 724 2050 724Z M2112 710C2110 708 2107 704 2105 701C2103 698 2099 693 2096 690C2093 686 2089 680 2087 676C2085 673 2081 667 2080 665C2078 662 2077 658 2076 655C2075 653 2074 649 2073 647C2072 645 2070 639 2070 634C2069 629 2068 623 2067 620C2064 606 2070 573 2080 552C2082 548 2084 543 2085 540C2087 538 2089 532 2091 528C2093 524 2096 518 2098 514C2099 510 2102 505 2103 502C2105 499 2106 496 2106 495C2106 494 2107 492 2108 489C2110 486 2111 482 2112 479C2113 477 2114 472 2116 470C2117 468 2118 464 2118 463C2118 462 2119 458 2120 455C2122 452 2123 447 2124 444C2125 440 2126 436 2127 434C2128 432 2130 427 2130 423C2131 419 2133 415 2134 413C2134 411 2136 407 2136 403C2137 400 2138 395 2139 392C2140 390 2142 385 2142 381C2143 378 2144 371 2145 367C2147 363 2148 355 2149 350C2150 344 2151 337 2152 334C2153 331 2154 324 2155 317C2155 311 2156 302 2157 298C2159 290 2161 265 2161 231C2161 207 2160 190 2158 182C2157 179 2156 172 2155 166C2154 161 2153 155 2152 153C2152 151 2150 145 2149 140C2146 132 2142 122 2138 114C2137 111 2136 109 2136 108C2136 107 2135 105 2133 103C2129 98 2124 89 2124 87C2125 85 2128 85 2130 87C2132 89 2136 91 2146 95C2151 98 2158 104 2176 121C2185 130 2199 146 2205 155C2206 158 2209 162 2211 165C2213 167 2214 169 2214 170C2214 170 2215 172 2216 174C2219 176 2221 181 2225 189C2226 191 2228 195 2229 196C2230 197 2231 200 2232 202C2233 205 2234 208 2236 210C2237 212 2238 214 2238 215C2238 216 2239 219 2241 222C2242 224 2244 228 2244 231C2245 233 2246 237 2247 238C2248 240 2249 243 2250 246C2250 249 2252 254 2253 257C2254 259 2256 264 2256 268C2257 272 2258 276 2259 277C2259 279 2261 285 2262 292C2263 298 2265 306 2265 308C2267 311 2267 318 2268 330C2269 339 2270 351 2270 357C2272 376 2272 422 2271 440C2270 449 2269 462 2268 470C2267 477 2266 485 2265 488C2264 492 2263 499 2262 504C2261 511 2260 515 2259 517C2258 519 2257 523 2257 526C2256 529 2255 534 2253 537C2252 540 2251 545 2250 547C2249 549 2248 553 2247 555C2246 557 2245 561 2244 564C2243 567 2242 571 2241 573C2239 576 2238 579 2238 580C2237 582 2236 585 2234 587C2233 589 2232 591 2232 592C2232 593 2225 607 2222 611C2221 612 2220 614 2220 615C2218 619 2205 640 2199 647C2184 665 2180 670 2175 674C2174 675 2169 679 2165 683C2154 694 2151 696 2150 696C2149 696 2146 697 2144 699C2139 703 2132 708 2129 709C2128 709 2125 710 2124 711C2121 714 2117 713 2112 710Z M2048 700C2048 697 2049 696 2050 698C2051 699 2051 699 2050 700C2049 701 2049 701 2048 700Z M2041 689C2041 687 2042 685 2043 685C2045 685 2045 686 2045 688C2045 691 2045 692 2043 692C2041 692 2041 691 2041 689Z M2105 680C2105 678 2104 677 2102 677C2100 677 2099 678 2101 681C2103 684 2105 684 2105 680Z M2035 675C2035 671 2035 670 2037 670C2041 671 2041 679 2037 680C2035 680 2035 679 2035 675Z M2100 671C2100 668 2099 666 2097 664C2096 662 2095 659 2094 656C2094 653 2092 649 2092 648C2091 647 2089 640 2088 634C2087 627 2085 618 2085 614C2084 610 2083 604 2083 602C2083 596 2082 591 2081 591C2080 591 2079 593 2078 595C2075 603 2079 639 2084 648C2086 651 2087 654 2087 656C2088 658 2089 661 2090 662C2092 663 2093 666 2094 669C2095 673 2098 675 2099 674C2100 674 2100 672 2100 671Z M2030 665C2029 665 2029 661 2029 657C2029 647 2032 646 2034 656C2034 662 2032 668 2030 665Z M1040 634C1042 633 1043 631 1040 626C1039 624 1038 620 1038 618C1037 616 1036 612 1035 611C1035 610 1033 606 1032 601C1031 597 1030 592 1029 590C1028 588 1027 584 1026 580C1025 577 1024 572 1023 569C1021 566 1020 561 1019 559C1019 557 1018 553 1017 551C1016 549 1014 544 1014 540C1013 536 1011 530 1010 528C1009 526 1008 522 1008 521C1008 520 1007 516 1006 513C1004 511 1003 506 1002 502C1001 499 1000 495 999 494C998 492 997 487 995 482C994 477 993 471 992 469C991 467 990 463 989 460C988 456 985 447 982 438C981 434 979 428 978 424C977 420 976 415 975 413C974 412 973 407 972 404C972 401 970 396 969 395C968 393 967 389 966 385C965 382 964 376 962 374C961 371 960 367 960 365C960 363 959 359 957 356C956 354 955 348 954 345C953 341 952 336 951 334C949 331 948 327 948 325C947 322 946 318 945 316C944 314 943 310 942 306C941 303 940 298 938 295C937 292 936 287 935 285C935 282 934 279 933 277C932 275 931 271 930 267C930 264 928 259 927 256C925 254 924 251 924 249C924 247 921 238 916 222C915 218 913 212 912 208C911 204 909 198 908 196C907 194 906 190 906 188C906 186 905 183 904 180C903 178 901 173 900 169C899 165 897 159 896 156C895 154 893 148 892 144C890 135 888 132 885 132C884 132 882 135 882 140C881 143 880 147 879 149C878 151 876 156 876 159C875 162 874 166 873 168C872 170 871 174 870 178C869 182 868 186 867 188C866 190 864 195 864 199C863 203 861 207 861 209C860 211 858 215 857 219C857 222 855 226 855 227C854 229 853 231 852 234C852 237 848 250 844 262C843 266 841 271 840 275C839 279 838 283 837 285C836 287 835 291 834 294C834 297 832 302 831 306C829 309 828 314 828 316C827 318 826 322 825 324C824 325 823 329 822 332C822 334 821 339 819 342C818 346 817 351 816 353C816 355 814 360 813 362C812 365 810 370 810 373C809 377 808 381 807 383C806 385 805 389 804 392C804 395 802 400 801 403C799 406 798 410 798 412C798 413 797 417 796 419C794 422 793 426 793 429C792 431 791 436 789 440C788 443 787 448 786 450C786 452 784 458 783 462C781 465 780 470 780 471C780 472 779 476 777 479C775 483 774 487 774 489C774 491 773 495 771 499C769 503 768 507 768 509C768 510 767 514 766 516C764 519 763 524 762 528C761 532 760 536 759 538C758 540 757 544 756 547C756 551 754 555 753 557C752 559 751 564 750 567C750 570 748 574 747 576C746 578 745 582 744 586C743 589 742 594 741 598C739 601 738 605 738 607C738 608 737 611 736 614C734 617 732 622 730 631C729 636 721 636 885 636C1022 636 1038 636 1040 634Z M2138 353C2137 352 2137 349 2138 348C2139 347 2139 347 2140 349C2140 351 2140 353 2139 354C2138 356 2138 356 2138 353Z M2143 328C2142 324 2143 308 2145 308C2146 308 2147 321 2147 326C2146 330 2144 331 2143 328Z M2149 292C2148 291 2148 269 2148 244C2147 215 2147 197 2146 195C2143 186 2141 175 2141 171C2141 168 2140 164 2139 161C2137 158 2136 154 2136 150C2135 144 2134 142 2132 140C2131 138 2130 136 2130 133C2130 129 2129 128 2127 126C2125 124 2124 122 2124 120C2124 117 2124 116 2126 116C2128 116 2131 120 2131 123C2131 124 2132 126 2133 128C2135 130 2136 133 2136 135C2137 137 2138 141 2139 142C2140 144 2142 148 2142 152C2143 155 2145 160 2145 162C2146 164 2147 169 2148 174C2149 178 2150 186 2151 190C2153 199 2154 202 2154 244C2154 268 2153 290 2153 291C2152 295 2149 295 2149 292Z M2085 278C2087 270 2087 254 2085 236C2084 227 2082 216 2082 212C2081 208 2080 202 2079 197C2077 193 2076 189 2076 187C2076 186 2075 182 2073 179C2072 176 2070 172 2070 171C2069 169 2068 166 2066 164C2065 162 2064 160 2064 159C2064 159 2062 155 2059 151C2057 147 2053 141 2052 138C2050 136 2045 130 2041 125C2037 121 2033 116 2032 116C2031 114 2029 114 2028 116C2028 117 2029 118 2031 120C2033 122 2034 124 2034 124C2034 125 2035 127 2037 129C2038 130 2040 134 2041 136C2041 138 2043 140 2043 141C2044 142 2045 144 2046 146C2047 149 2048 151 2049 152C2049 153 2051 157 2052 160C2054 163 2055 167 2056 167C2056 168 2057 171 2058 173C2059 176 2060 179 2061 181C2062 182 2063 187 2064 190C2065 194 2066 200 2067 202C2068 204 2070 210 2070 214C2071 218 2072 223 2072 226C2074 231 2075 233 2076 247C2079 276 2082 289 2085 278Z M2120 109C2120 108 2120 107 2121 108C2122 108 2122 109 2122 110C2122 111 2122 112 2121 112C2120 112 2120 111 2120 109Z"/>
+    <text x="2073" y="837" text-anchor="middle" textLength="341" lengthAdjust="spacingAndGlyphs" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="108" fill="currentColor">CAFÉ</text>
+    <text x="2084" y="872" text-anchor="middle" textLength="160" lengthAdjust="spacingAndGlyphs" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="24" fill="currentColor">ESTD. 2024</text>
+  </symbol>
+</svg>
 
-<div class="notice">This is a free sample website made for Nano Café by <a href="https://daero-labs.vercel.app" target="_blank" rel="noopener">DaeroLabs</a>. The final version would use your own logo, photos and prices.</div>
+<div class="notice">Free sample website made for Nano Café by <a href="https://daero-labs.vercel.app" target="_blank" rel="noopener">DaeroLabs</a>. The final version would use your own food photos, full menu and prices.</div>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">Nano Café <small>Lucena</small></a>
+    <a class="logo" href="#top" aria-label="Nano Café home"><svg viewBox="0 0 2310 936" role="img" aria-label="Nano Café"><use href="#nano-logo"/></svg></a>
     <ul>
       <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
       <li><a href="#order">Pre-order</a></li>
       <li><a href="#visit">Visit us</a></li>
     </ul>
-    <a class="btn btn-dark" href="#order">Pre-order a cake</a>
+    <a class="btn btn-black" href="#order">Pre-order a cake</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <h1 class="sr">Nano Café, Lucena City</h1>
-    <p class="wordmark" aria-hidden="true">nan<svg class="cup" viewBox="0 0 200 200" role="img" aria-label="">
-        <circle cx="98" cy="104" r="90" fill="#F6F8EF" stroke="#2E1C15" stroke-width="4"/>
-        <path d="M176 80c12-5 18 4 14 13s-13 9-20 6" fill="none" stroke="#2E1C15" stroke-width="9" stroke-linecap="round"/>
-        <circle cx="100" cy="100" r="68" fill="#FBF6EE" stroke="#2E1C15" stroke-width="5"/>
-        <circle cx="100" cy="100" r="56" fill="#8A5634"/>
-        <circle class="art-fill" cx="100" cy="100" r="56" fill="#A86E43"/>
-        <g class="art" fill="none" stroke="#F7EBDB" stroke-width="7" stroke-linecap="round">
-          <path d="M100 146 C100 120 100 90 100 62"/>
-          <path d="M72 120 C86 132 114 132 128 120"/>
-          <path d="M76 106 C88 116 112 116 124 106"/>
-          <path d="M80 92 C90 100 110 100 120 92"/>
-          <path d="M86 78 C94 84 106 84 114 78"/>
-        </g>
-        <circle class="art-fill" cx="100" cy="62" r="9" fill="#F7EBDB"/>
-      </svg></p>
-    <div class="hero-row">
-      <p class="lede">Your cozy corner in Lucena for coffee, cakes and comfort food.</p>
-      <div class="hero-side">
-        <p>Specialty pastries, rice meals and pasta on Jasmin Street. Stay for a slow afternoon, or pre-order a cake for the next celebration.</p>
-        <div class="actions">
-          <a class="btn btn-dark" href="#order">Pre-order a cake</a>
-          <a class="btn btn-line" href="#menu">See the menu</a>
-        </div>
-        <div class="facts">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open until 9 PM</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Starmax Building, Jasmin St.</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>100% recommend on Facebook</span>
-        </div>
-      </div>
+    <div class="logo"><svg viewBox="0 0 2310 936" role="img" aria-label="Nano Café, established 2024"><use href="#nano-logo"/></svg></div>
+    <h1>Coffee, cakes and comfort food in the heart of Lucena City.</h1>
+    <p class="sub">Specialty pastries, rice meals and pasta, served in a cozy corner on Jasmin Street. Stay for a slow afternoon, or pre-order a cake for the next celebration.</p>
+    <div class="actions">
+      <a class="btn btn-black" href="#order">Pre-order a cake</a>
+      <a class="btn btn-line" href="#menu">See the menu</a>
     </div>
+    <div class="facts">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open until 9 PM</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Starmax Building, Jasmin St.</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg>100% recommend on Facebook</span>
+    </div>
+  </div>
+
+  <div class="counter" aria-label="Signature drinks">
+    <div class="shelf" aria-hidden="true">
+      <!-- Iced Spanish Latte -->
+      <div class="drink"><svg viewBox="0 0 120 210">
+        <path d="M78 6 70 40" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+        <path d="M22 44h76" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 50h72l-9 154H33z" fill="#fff"/>
+        <path d="M27 108h66l-6 96H33z" fill="#EBDCC8"/>
+        <path d="M25.5 80h69l-2 28H27z" fill="#7A5038"/>
+        <path d="M27 104c12 8 22-6 33 2s22-4 33 0v4H27z" fill="#A87A58"/>
+        <rect x="36" y="60" width="18" height="16" rx="3" fill="#fff" stroke="#000" stroke-width="1.5" transform="rotate(-10 45 68)"/>
+        <rect x="62" y="56" width="18" height="16" rx="3" fill="#fff" stroke="#000" stroke-width="1.5" transform="rotate(12 71 64)"/>
+        <rect x="48" y="86" width="16" height="14" rx="3" fill="#ffffff99" stroke="#000" stroke-width="1.2" transform="rotate(6 56 93)"/>
+        <path d="M24 50h72l-9 154H33z" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+      </svg></div>
+      <!-- Al Pistacchio Flat -->
+      <div class="drink"><svg viewBox="0 0 150 150">
+        <ellipse cx="72" cy="138" rx="66" ry="9" fill="#fff" stroke="#000" stroke-width="3"/>
+        <path d="M22 62h100c0 40-18 70-50 70S22 102 22 62z" fill="#fff" stroke="#000" stroke-width="3"/>
+        <path d="M120 74c20-6 28 10 18 22-6 8-16 10-24 8" fill="none" stroke="#000" stroke-width="3"/>
+        <ellipse cx="72" cy="62" rx="50" ry="12" fill="#D9CDA0" stroke="#000" stroke-width="3"/>
+        <ellipse cx="72" cy="62" rx="40" ry="8" fill="#B9B57A"/>
+        <path d="M60 61c4-5 10-3 12 1 2-4 8-6 12-1-3 5-8 7-12 8-4-1-9-3-12-8z" fill="#F6EFD9"/>
+      </svg></div>
+      <!-- Strawberry Galaxy Frappe -->
+      <div class="drink"><svg viewBox="0 0 120 220">
+        <path d="M72 2 64 40" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+        <path d="M26 58c0-24 68-24 68 0" fill="#fff" stroke="#000" stroke-width="3"/>
+        <path d="M34 50c4-10 14-8 16-2 4-10 18-10 20 0 4-6 14-4 14 4" fill="none" stroke="#000" stroke-width="2"/>
+        <path d="M22 58h76" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 64h72l-9 150H33z" fill="#E9AABA"/>
+        <path d="M34 92c14 10 36-10 52 2M30 132c18 12 40-10 60 2M33 172c14 8 32-8 50 2" fill="none" stroke="#F7DCE3" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="46" cy="112" r="2.2" fill="#fff"/><circle cx="72" cy="150" r="2" fill="#fff"/><circle cx="56" cy="190" r="2.2" fill="#fff"/><circle cx="78" cy="104" r="1.6" fill="#fff"/>
+        <path d="M24 64h72l-9 150H33z" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+      </svg></div>
+      <!-- Salted Caramel Frappe -->
+      <div class="drink"><svg viewBox="0 0 120 220">
+        <path d="M50 2 56 40" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+        <path d="M26 58c0-24 68-24 68 0" fill="#fff" stroke="#000" stroke-width="3"/>
+        <path d="M36 44l8 6 8-8 8 8 8-8 8 8 6-4" fill="none" stroke="#8A5A2E" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M22 58h76" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 64h72l-9 150H33z" fill="#D3B48F"/>
+        <path d="M25 64h70l-1.5 20c-10-6-20 6-34 0s-22 4-33-2z" fill="#8A5A2E"/>
+        <path d="M30 104l-2 30M90 104l-2 30" stroke="#8A5A2E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 64h72l-9 150H33z" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+      </svg></div>
+    </div>
+    <div class="counter-top"></div>
+    <div class="counter-front"><div class="inner">
+      <a href="#menu" data-tab="coffee">Iced Spanish Latte<small>Customer favorite</small></a>
+      <a href="#menu" data-tab="coffee">Al Pistacchio Flat<small>Pistachio flat white</small></a>
+      <a href="#menu" data-tab="frappes">Strawberry Galaxy<small>Coffee-free frappe</small></a>
+      <a href="#menu" data-tab="frappes">Salted Caramel<small>Frappe</small></a>
+    </div></div>
   </div>
 </header>
 
 <main>
+  <section class="sec story on-dark" aria-labelledby="story-title">
+    <div class="wrap">
+      <div>
+        <h2 id="story-title">Small café, big comfort</h2>
+        <p style="margin-top:22px">Nano Café opened on Jasmin Street in 2024 as a cozy corner for good coffee, cakes and a proper meal. It's the kind of place where you can bring a laptop in the morning, meet friends in the afternoon, and still find a slice of cake waiting at night.</p>
+        <div class="proof">
+          <div><strong>100%</strong><span>recommend us on Facebook</span></div>
+          <div><strong>5.0</strong><span>rating from 79 foodpanda customers</span></div>
+          <div><strong>4,100+</strong><span>followers on Facebook</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="logo"><svg viewBox="0 0 2310 936" role="img" aria-label="Nano Café"><use href="#nano-logo"/></svg></div>
+        <p class="est">Lucena City, since 2024</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="menu-title">What we pour and plate</h2>
-        <p>A few favorites from the counter and the kitchen. Ask the team about today's cakes and pastries.</p>
+        <p class="lead">Favorites from the counter and the kitchen. Ask the team about today's cakes and pastries.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Menu categories"></div>
       <div id="menu-panels"></div>
-      <p class="menu-foot">Prefer delivery? <a href="https://utak.io/store/nanocafe" target="_blank" rel="noopener">Order from our online store</a> or find us on foodpanda.</p>
+      <p class="menu-foot">Craving it at home? <a href="https://utak.io/store/nanocafe" target="_blank" rel="noopener">Order from our online store</a> or find Nano Café on foodpanda.</p>
     </div>
   </section>
 
-  <section class="sec story" aria-labelledby="carb-title">
+  <section class="sec carb" aria-labelledby="carb-title">
     <div class="wrap">
       <svg class="plate" viewBox="0 0 400 400" aria-hidden="true">
-        <circle cx="200" cy="200" r="180" fill="#3A251C"/>
-        <circle cx="200" cy="200" r="150" fill="#FBF6EE"/>
-        <circle cx="200" cy="200" r="118" fill="none" stroke="#E8DCC9" stroke-width="3"/>
-        <g fill="none" stroke="#E7B65A" stroke-width="9" stroke-linecap="round">
+        <circle cx="200" cy="200" r="182" fill="#fff" stroke="#000" stroke-width="3"/>
+        <circle cx="200" cy="200" r="140" fill="none" stroke="#000" stroke-width="1.5"/>
+        <g fill="none" stroke="#E2B55C" stroke-width="9" stroke-linecap="round">
           <path d="M140 205c20-40 80-50 115-20s10 70-40 70-70-35-45-60 75-15 75 15-40 30-55 10"/>
           <path d="M130 190c30-55 115-60 140-10"/>
           <path d="M150 250c25 25 90 25 115-10"/>
           <path d="M165 175c25-20 70-15 85 10"/>
         </g>
-        <g fill="#8A4A2B">
-          <rect x="178" y="196" width="16" height="11" rx="3"/>
-          <rect x="222" y="218" width="16" height="11" rx="3"/>
-          <rect x="200" y="168" width="14" height="10" rx="3"/>
-          <rect x="160" y="230" width="14" height="10" rx="3"/>
+        <g fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" opacity=".55">
+          <path d="M140 205c20-40 80-50 115-20s10 70-40 70-70-35-45-60 75-15 75 15-40 30-55 10"/>
         </g>
-        <g fill="#2E1C15"><circle cx="190" cy="185" r="2.4"/><circle cx="232" cy="200" r="2.4"/><circle cx="205" cy="240" r="2.4"/><circle cx="170" cy="212" r="2.4"/><circle cx="246" cy="236" r="2.4"/></g>
-        <circle cx="210" cy="205" r="15" fill="#F2B632"/>
+        <g fill="#000"><circle cx="190" cy="185" r="2.6"/><circle cx="232" cy="200" r="2.6"/><circle cx="205" cy="240" r="2.6"/><circle cx="170" cy="212" r="2.6"/><circle cx="246" cy="236" r="2.6"/><circle cx="214" cy="168" r="2.2"/></g>
+        <circle cx="210" cy="205" r="16" fill="#F2B632" stroke="#000" stroke-width="2"/>
+        <path d="M58 300l-22 52M342 300l22 52" stroke="#000" stroke-width="3" stroke-linecap="round" opacity="0"/>
       </svg>
       <div>
         <h2 id="carb-title">The carbonara stays here</h2>
-        <p>Ours is made with egg and cheese, the way it's done in Rome, not with cream. It's at its best straight from the pan and sets as it cools, so we keep it off the delivery menu.</p>
-        <p>Come in, grab a seat, and have it while it's hot.</p>
-        <a class="btn btn-line" href="#visit">Find the café</a>
+        <p class="lead">Ours is made with egg and cheese, the way it's done in Rome, not with cream. It's at its best straight from the pan and sets as it cools, so we keep it off the delivery menu.</p>
+        <p class="lead">Come in, grab a seat, and have it while it's hot.</p>
+        <a class="btn btn-black" href="#visit">Find the café</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reviews" aria-labelledby="rev-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="rev-title">What our guests say</h2>
+        <p class="lead">Real reviews from customers who ordered through foodpanda.</p>
+      </div>
+      <div class="reviews-grid">
+        <blockquote>
+          <p>“Super bilis, then super sarap ng drinks and food! Highly recommend!”</p>
+          <footer><div class="stars" aria-label="5 stars">★★★★★</div>JD, foodpanda</footer>
+        </blockquote>
+        <blockquote>
+          <p>“Masarap. Both Italian sausage meal and Spanish Latte. Ganda ng presentation ng food.”</p>
+          <footer>Margarita, foodpanda</footer>
+        </blockquote>
+        <blockquote>
+          <p>“Super secure ang pagprepare ng mga drinks for delivery kaya walang tapon.”</p>
+          <footer>Ronald, foodpanda</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 id="ways-title" style="margin-bottom:40px">Three ways to get your Nano fix</h2>
+      <div class="ways">
+        <div class="way">
+          <svg viewBox="0 0 34 34" fill="none" stroke="#000" stroke-width="1.6"><path d="M6 14h18v6a9 9 0 0 1-18 0z"/><path d="M24 16h2.5a3 3 0 0 1 0 6H23"/><path d="M11 5c-1.5 2 1.5 3 0 5M17 5c-1.5 2 1.5 3 0 5"/><path d="M3 31h26"/></svg>
+          <h3>Dine in</h3>
+          <p>Grab a table on Jasmin Street. The only way to get our carbonara.</p>
+          <a href="#visit">Get directions</a>
+        </div>
+        <div class="way">
+          <svg viewBox="0 0 34 34" fill="none" stroke="#000" stroke-width="1.6"><path d="M5 16h24v14H5z"/><path d="M8 16v-3a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3"/><path d="M17 11V6"/><path d="M15.5 6c0-2 3-2 3 0 0 1.2-1.5 2-1.5 2s-1.5-.8-1.5-2z"/><path d="M5 23h24"/></svg>
+          <h3>Pre-order and pick up</h3>
+          <p>Cakes and pastries for birthdays, office treats and family visits.</p>
+          <a href="#order">Pre-order now</a>
+        </div>
+        <div class="way">
+          <svg viewBox="0 0 34 34" fill="none" stroke="#000" stroke-width="1.6"><circle cx="9" cy="25" r="4"/><circle cx="26" cy="25" r="4"/><path d="M9 25h11l4-10h-6M13 25l3-8H9M24 15l2-5h3"/></svg>
+          <h3>Delivery</h3>
+          <p>Drinks packed so nothing spills. Order through our online store or foodpanda.</p>
+          <a href="https://utak.io/store/nanocafe" target="_blank" rel="noopener">Order online</a>
+        </div>
       </div>
     </div>
   </section>
@@ -252,10 +439,10 @@
     <div class="wrap">
       <div>
         <h2 id="order-title">Pre-order cakes and pastries</h2>
-        <p style="margin:18px 0 0;max-width:42ch">Birthdays, office treats, a box for the family. Tell us what you need and when, and we'll confirm by text.</p>
+        <p class="lead">Birthdays, office treats, a box for the family. Tell us what you need and when, and we'll confirm by text.</p>
         <ol class="steps">
           <li><span>Send your order details with this form.</span></li>
-          <li><span>Our team confirms availability and the total by text or Messenger.</span></li>
+          <li><span>We confirm availability and the total by text or Messenger.</span></li>
           <li><span>Pick it up at the café on your chosen date.</span></li>
         </ol>
       </div>
@@ -269,11 +456,11 @@
             </div>
             <div class="field">
               <label for="f-phone">Mobile number</label>
-              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0917 123 4567" required>
             </div>
           </div>
           <div class="field">
-            <span id="what-label" style="display:block;font-weight:600;font-size:15px;margin:0 0 9px">What would you like?</span>
+            <span class="lbl" id="what-label">What would you like?</span>
             <div class="chips" role="radiogroup" aria-labelledby="what-label">
               <input type="radio" name="what" id="w1" value="Whole cake" checked><label for="w1">Whole cake</label>
               <input type="radio" name="what" id="w2" value="Box of pastries"><label for="w2">Box of pastries</label>
@@ -289,7 +476,7 @@
             <div class="field">
               <label for="f-time">Pickup time</label>
               <select id="f-time" name="time">
-                <option>Morning</option><option selected>Afternoon</option><option>Evening (before 9 PM)</option>
+                <option>Morning</option><option selected>Afternoon</option><option>Evening, before 9 PM</option>
               </select>
             </div>
           </div>
@@ -298,12 +485,13 @@
             <textarea id="f-notes" name="notes" placeholder="Flavor, size, message on the cake, number of people"></textarea>
           </div>
           <p class="error" id="f-error" role="alert"></p>
-          <button class="btn btn-dark" type="submit" style="width:100%">Send pre-order</button>
-          <p class="form-note">Sample form: in the live version, every pre-order lands in your team's inbox and order list.</p>
+          <button class="btn btn-black" type="submit" style="width:100%">Send pre-order</button>
+          <p class="form-note">Try it: this is a working sample. On your live site, every pre-order goes straight to your email and an order list your staff can check.</p>
         </div>
         <div class="sent" id="sent" tabindex="-1">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3>Pre-order sent</h3>
-          <p style="margin:0">Thanks! Nano Café will text you to confirm availability and the total.</p>
+          <p style="margin:0;color:var(--ink-2)">Thanks! Nano Café will text you to confirm availability and the total.</p>
           <dl id="summary"></dl>
           <button class="btn btn-line" type="button" id="again">Send another pre-order</button>
         </div>
@@ -311,67 +499,119 @@
     </div>
   </section>
 
-  <section class="sec visit" id="visit" aria-labelledby="visit-title">
+  <section class="sec" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="visit-grid">
+        <div>
+          <h2 id="visit-title">Come by the café</h2>
+          <div class="info">
+            <div>
+              <h3>Address</h3>
+              <p>Unit 4, Starmax Building, 109 Jasmin Street<br>Zaballero Subdivision, Lucena City, Quezon</p>
+            </div>
+            <div>
+              <h3>Hours</h3>
+              <p>Open until 9 PM</p>
+            </div>
+            <div>
+              <h3>Reach us</h3>
+              <p><a href="tel:+63427855611">(042) 785 5611</a><br><a href="mailto:nanocafeph@gmail.com">nanocafeph@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="actions" style="margin-top:32px">
+            <a class="btn btn-black" href="https://www.google.com/maps/search/?api=1&query=Nano+Caf%C3%A9+Starmax+Building+Jasmin+Street+Lucena" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn-line" href="https://m.me/nanocafeph" target="_blank" rel="noopener">Message us</a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="Map to Nano Café, Lucena" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Starmax+Building+Jasmin+Street+Lucena+City+Quezon&output=embed"></iframe>
+        </div>
+      </div>
+
+      <div class="faq">
+        <h2 style="font-size:clamp(32px,3.6vw,44px)">Good to know</h2>
+        <div>
+          <details open>
+            <summary>Do you deliver?</summary>
+            <p>Yes, through our online store and foodpanda. A few dishes, like the carbonara, are dine-in only so you get them at their best.</p>
+          </details>
+          <details>
+            <summary>How do I pre-order a cake?</summary>
+            <p>Send the pre-order form on this page or message us on Facebook. We'll confirm availability and the total before your pickup date.</p>
+          </details>
+          <details>
+            <summary>What time are you open?</summary>
+            <p>We're open until 9 PM. For the latest schedule and holiday hours, check our Facebook page.</p>
+          </details>
+          <details>
+            <summary>Where exactly are you?</summary>
+            <p>Unit 4 of the Starmax Building on Jasmin Street, Zaballero Subdivision, Lucena City. Tap "Get directions" above to open it in Google Maps.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pitch on-dark" aria-labelledby="pitch-title">
     <div class="wrap">
       <div>
-        <h2 id="visit-title">Come by the café</h2>
-        <div class="info">
-          <div>
-            <h3>Address</h3>
-            <p>Unit 4, Starmax Building, 109 Jasmin Street<br>Zaballero Subdivision, Lucena City, Quezon</p>
-          </div>
-          <div>
-            <h3>Hours</h3>
-            <p>Open until 9 PM</p>
-          </div>
-          <div>
-            <h3>Reach us</h3>
-            <p><a href="tel:+63427855611">(042) 785 5611</a><br><a href="mailto:nanocafeph@gmail.com">nanocafeph@gmail.com</a></p>
-          </div>
-        </div>
-        <div class="actions" style="margin-top:30px">
-          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Nano+Caf%C3%A9+Starmax+Building+Jasmin+Street+Lucena" target="_blank" rel="noopener">Get directions</a>
-          <a class="btn btn-line" href="https://www.facebook.com/nanocafeph/" target="_blank" rel="noopener">Message us</a>
+        <h2 id="pitch-title">For the Nano Café team: this can be your real website</h2>
+        <p class="lead">Everything above is a working sample. Here's what the full version could include, set up for how your café actually runs.</p>
+        <div class="actions">
+          <a class="btn btn-white" href="mailto:shounramos09@gmail.com?subject=Nano%20Caf%C3%A9%20website">Reply to Shoun</a>
+          <a class="btn btn-line" href="viber://chat?number=%2B639464370696">Message on Viber</a>
         </div>
       </div>
-      <div class="map">
-        <iframe title="Map to Nano Café, Lucena" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Starmax+Building+Jasmin+Street+Lucena+City+Quezon&output=embed"></iframe>
-      </div>
+      <ul>
+        <li><strong>Your own web address</strong><span>A .ph or .com address of your own, so customers find you on Google, not just Facebook.</span></li>
+        <li><strong>Your photos and full menu</strong><span>Real food shots, every item and price, and a menu your staff can update anytime.</span></li>
+        <li><strong>Pre-orders that reach you</strong><span>Each cake order goes to your email and an order list, with no lost chats.</span></li>
+        <li><strong>Online payments</strong><span>Optional GCash or Maya payment for pre-orders, so every order is confirmed.</span></li>
+        <li><strong>Promos and announcements</strong><span>Post new drinks, holiday hours and pop-ups in one place.</span></li>
+        <li><strong>Help after launch</strong><span>Small changes and fixes handled for you, so the site stays up to date.</span></li>
+      </ul>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
-      <p class="foot-mark">nano café</p>
+      <div class="logo"><svg viewBox="0 0 2310 936" role="img" aria-label="Nano Café"><use href="#nano-logo"/></svg></div>
       <div class="foot-links">
         <a href="https://www.facebook.com/nanocafeph/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.instagram.com/nanocafeph/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://utak.io/store/nanocafe" target="_blank" rel="noopener">Order online</a>
+        <a href="#order">Pre-order</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>Nano Café, Jasmin Street, Lucena City</span>
+      <span>Nano Café, Jasmin Street, Lucena City. Est. 2024.</span>
       <span>Sample website by <a href="https://daero-labs.vercel.app" target="_blank" rel="noopener">DaeroLabs</a></span>
     </div>
   </div>
 </footer>
 
 <script>
+  const ICONS = {
+    coffee:'<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><path d="M6 8h11l-1.2 12H7.2z"/><path d="M5 8h13M14 8l1-5"/></svg>',
+    frappes:'<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><path d="M7 9h10l-1.3 12H8.3z"/><path d="M6.5 9c0-4 11-4 11 0M13 5l1-3"/></svg>',
+    kitchen:'<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><ellipse cx="12" cy="14" rx="9" ry="5"/><path d="M8 13c2-2 6-2 8 0M9 15c2 1 5 1 6-1"/></svg>',
+    sweets:'<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><path d="M4 20V12h16v8z"/><path d="M4 15c2 1.5 4-1.5 6 0s4-1.5 6 0 3 0 4-.5M12 12V8"/><path d="M11 6c0-2 2-2 2 0 0 1-1 1.6-1 1.6S11 7 11 6z"/></svg>'
+  };
   const MENU = [
     { id:"coffee", label:"Coffee", items:[
-      {n:"Iced Spanish Latte", d:"Espresso, milk and a sweet, creamy finish. A regular's favorite.", t:"Best seller"},
+      {n:"Iced Spanish Latte", d:"Espresso, milk and a sweet, creamy finish. A regular's favorite.", t:"Best seller", dark:true},
       {n:"Iced Caramel Macchiato", d:"Vanilla milk, a shot of espresso and caramel drizzle on top."},
-      {n:"Al Pistacchio Flat", d:"A flat white with pistachio. Nutty, smooth and a little sweet."}
+      {n:"Al Pistacchio Flat", d:"A flat white with pistachio. Nutty, smooth and a little sweet.", t:"Signature"}
     ]},
     { id:"frappes", label:"Frappes", items:[
       {n:"Salted Caramel Frappe", d:"Blended coffee, caramel and a pinch of salt."},
-      {n:"Strawberry Galaxy Frappe", d:"Strawberry cream blend, swirled pink and cold.", t:"Coffee-free"},
+      {n:"Strawberry Galaxy Frappe", d:"Strawberry cream blend, swirled pink and ice cold.", t:"Coffee-free"},
       {n:"Java Chip Frappe", d:"Coffee and chocolate chips blended with ice."}
     ]},
     { id:"kitchen", label:"Pasta and meals", items:[
-      {n:"Carbonara", d:"Egg, cheese and black pepper, made the Roman way.", t:"Dine-in only", hot:true},
+      {n:"Carbonara", d:"Egg, cheese and black pepper, made the Roman way.", t:"Dine-in only", dark:true},
       {n:"Aglio Olio", d:"Garlic, olive oil and chili. Simple and very good."},
       {n:"Italian Sausage Meal", d:"Italian sausage with rice, plated with care."},
       {n:"Tofu with Special Sauce", d:"Juicy tofu with our house special sauce."},
@@ -384,9 +624,9 @@
     ]}
   ];
 
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const tablist = document.querySelector('[role="tablist"]');
   const panels = document.getElementById('menu-panels');
-  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   MENU.forEach((cat, i) => {
     const tab = document.createElement('button');
@@ -403,7 +643,7 @@
     panel.setAttribute('role','tabpanel'); panel.setAttribute('aria-labelledby', tab.id);
     panel.hidden = i !== 0;
     panel.innerHTML = cat.items.map(it =>
-      `<div class="item"><h3>${esc(it.n)}</h3>${it.t ? `<span class="tag${it.hot ? ' hot':''}">${esc(it.t)}</span>` : '<span></span>'}<p>${esc(it.d)}</p></div>`
+      `<div class="item"><span class="ico" aria-hidden="true">${ICONS[cat.id]}</span><h3>${esc(it.n)}</h3>${it.t ? `<span class="tag${it.dark?' dark':''}">${esc(it.t)}</span>` : '<span></span>'}<p>${esc(it.d)}</p></div>`
     ).join('');
     panels.appendChild(panel);
   });
@@ -425,12 +665,18 @@
       select(next); next.focus();
     });
   });
+  // Counter labels open the matching menu tab
+  document.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', () => select(document.getElementById('tab-' + a.dataset.tab))));
+
+  // Nav border on scroll
+  const nav = document.querySelector('.nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
 
   // Pre-order form (sample behaviour)
   const form = document.getElementById('preorder');
   const dateInput = document.getElementById('f-date');
-  const today = new Date(); today.setDate(today.getDate() + 1);
-  dateInput.min = today.toISOString().slice(0,10);
+  const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
+  dateInput.min = tmr.toISOString().slice(0,10);
 
   form.addEventListener('submit', e => {
     e.preventDefault();
