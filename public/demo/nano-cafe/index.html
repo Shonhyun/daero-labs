@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nano Café | Coffee, cakes and comfort food in Lucena City</title>
+<meta name="description" content="Your cozy corner in Lucena City for coffee, cakes and comfort food. Starmax Building, Jasmin Street. Pre-order cakes and pastries online.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Nano Café, Lucena City">
+<meta property="og:description" content="Coffee, cakes and comfort food on Jasmin Street, Lucena.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pista:#C9D6A3;
+    --pista-soft:#E4EBCF;
+    --olive:#4F5B2E;
+    --roast:#2E1C15;
+    --roast-2:#4A3127;
+    --milk:#F6F8EF;
+    --caramel:#C98A3E;
+    --berry:#D98A9C;
+    --display:"Young Serif", Georgia, serif;
+    --body:"Hanken Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
+    --wrap:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--milk);color:var(--roast);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--caramel);outline-offset:3px;border-radius:6px}
+
+  /* Sample notice */
+  .notice{background:var(--roast);color:#EFE6DA;font-size:14px;text-align:center;padding:9px 16px}
+  .notice a{color:var(--pista);font-weight:600}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(201,214,163,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{font-family:var(--display);font-size:26px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px}
+  .brand small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--olive)}
+  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+  .nav ul a{text-decoration:none;font-weight:500;font-size:16px}
+  .nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px/1 var(--body);text-decoration:none;border-radius:999px;padding:15px 24px;border:2px solid var(--roast);cursor:pointer;transition:background .2s,color .2s}
+  .btn-dark{background:var(--roast);color:var(--milk)}
+  .btn-dark:hover{background:var(--roast-2);border-color:var(--roast-2)}
+  .btn-line{background:transparent;color:var(--roast)}
+  .btn-line:hover{background:var(--roast);color:var(--milk)}
+  .nav .btn{padding:11px 18px;font-size:15px}
+  @media (max-width:760px){.nav ul{display:none}}
+
+  /* Hero */
+  .hero{background:var(--pista);padding:40px 0 0;overflow:hidden}
+  .wordmark{font-family:var(--display);font-weight:400;line-height:.82;letter-spacing:-.05em;font-size:clamp(120px,25vw,330px);margin:0;display:flex;align-items:flex-end}
+  .wordmark .cup{width:.84em;height:.84em;margin-left:.02em;margin-bottom:.01em;flex:none}
+  .hero-row{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;padding:36px 0 64px}
+  .hero h1.sr{position:absolute;left:-9999px}
+  .lede{font-family:var(--display);font-size:clamp(26px,3.2vw,38px);line-height:1.2;margin:0;max-width:18ch}
+  .hero-side p{margin:0 0 22px;max-width:40ch}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:15px;font-weight:500;color:var(--olive)}
+  .facts span{display:inline-flex;align-items:center;gap:7px}
+  .facts svg{width:16px;height:16px}
+  @media (max-width:860px){.hero-row{grid-template-columns:1fr;gap:24px}}
+
+  /* Latte art draw-in, the one motion moment */
+  .art{stroke-dasharray:420;stroke-dashoffset:420;animation:pour 2.2s .3s cubic-bezier(.6,.1,.2,1) forwards}
+  .art-fill{opacity:0;animation:fade .8s 2s forwards}
+  @keyframes pour{to{stroke-dashoffset:0}}
+  @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.art{animation:none;stroke-dashoffset:0}.art-fill{animation:none;opacity:1}}
+
+  /* Section heads */
+  section{scroll-margin-top:70px}
+  .sec{padding:96px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1.02;letter-spacing:-.02em;margin:0}
+  .sec-head p{max-width:42ch;margin:0;color:var(--roast-2)}
+
+  /* Menu */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .tab{font:600 15px/1 var(--body);padding:12px 18px;border-radius:999px;border:2px solid var(--roast);background:transparent;color:var(--roast);cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--roast);color:var(--milk)}
+  .tab:hover:not([aria-selected="true"]){background:var(--pista-soft)}
+  .menu-panel{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+  .item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:22px 0;border-bottom:1.5px dashed #BFC7A4}
+  .item h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;margin:0}
+  .item p{grid-column:1/-1;margin:0;color:var(--roast-2);font-size:16px;max-width:46ch}
+  .tag{align-self:start;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--pista-soft);color:var(--olive);white-space:nowrap}
+  .tag.hot{background:#F3E1C6;color:#7A4E18}
+  .menu-foot{margin-top:30px;font-size:15px;color:var(--roast-2)}
+  @media (max-width:760px){.menu-panel{grid-template-columns:1fr}}
+  .menu-panel[hidden]{display:none}
+
+  /* Carbonara story */
+  .story{background:var(--roast);color:#F1E9DE}
+  .story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+  .story h2{color:#FBF6EE}
+  .story p{max-width:48ch;margin:20px 0 0;color:#D9CDBE}
+  .story .btn-line{border-color:#FBF6EE;color:#FBF6EE;margin-top:30px}
+  .story .btn-line:hover{background:#FBF6EE;color:var(--roast)}
+  .plate{width:100%;max-width:440px;margin:0 auto}
+  @media (max-width:860px){.story .wrap{grid-template-columns:1fr;gap:32px}.plate{max-width:300px}}
+
+  /* Pre-order */
+  .order{background:var(--pista-soft)}
+  .order .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .steps{list-style:none;padding:0;margin:28px 0 0;counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:14px 0;align-items:start}
+  .steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--roast);color:var(--milk);font-weight:700;display:grid;place-items:center;font-size:15px}
+  form{background:var(--milk);border-radius:22px;padding:32px;border:2px solid var(--roast)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-weight:600;font-size:15px;margin:0 0 7px}
+  .field{margin-bottom:18px}
+  input,select,textarea{width:100%;font:16px/1.4 var(--body);color:var(--roast);background:#fff;border:1.5px solid #A9B28B;border-radius:12px;padding:13px 14px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--roast);box-shadow:0 0 0 3px rgba(201,138,62,.35)}
+  textarea{min-height:96px;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{position:absolute;opacity:0;width:1px;height:1px}
+  .chips label{margin:0;font-weight:500;padding:10px 15px;border-radius:999px;border:1.5px solid #A9B28B;background:#fff;cursor:pointer}
+  .chips input:checked+label{background:var(--roast);border-color:var(--roast);color:var(--milk)}
+  .chips input:focus-visible+label{outline:3px solid var(--caramel);outline-offset:2px}
+  .form-note{font-size:14px;color:var(--roast-2);margin:14px 0 0}
+  .error{color:#9B2C1F;font-size:14px;font-weight:600;margin-top:6px;display:none}
+  .sent{display:none;text-align:left}
+  .sent h3{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 10px}
+  .sent dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0;font-size:16px}
+  .sent dt{font-weight:600}
+  .sent dd{margin:0}
+  @media (max-width:860px){.order .wrap{grid-template-columns:1fr;gap:32px}form{padding:22px}}
+  @media (max-width:520px){.row{grid-template-columns:1fr;gap:0}}
+
+  /* Visit */
+  .visit .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:stretch}
+  .info{display:grid;gap:22px;margin-top:30px}
+  .info h3{font-size:15px;font-weight:700;margin:0 0 4px;color:var(--olive)}
+  .info p{margin:0}
+  .info a{font-weight:600}
+  .map{border-radius:22px;overflow:hidden;border:2px solid var(--roast);min-height:380px;background:var(--pista-soft)}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+  @media (max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+
+  /* Footer */
+  footer{background:var(--pista);padding:56px 0 34px}
+  .foot-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:end}
+  .foot-mark{font-family:var(--display);font-size:clamp(64px,10vw,120px);line-height:.85;letter-spacing:-.04em;margin:0}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
+  .foot-bottom{margin-top:38px;padding-top:18px;border-top:1.5px solid rgba(46,28,21,.25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--roast-2)}
+</style>
+</head>
+<body>
+
+<div class="notice">This is a free sample website made for Nano Café by <a href="https://daero-labs.vercel.app" target="_blank" rel="noopener">DaeroLabs</a>. The final version would use your own logo, photos and prices.</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Nano Café <small>Lucena</small></a>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#order">Pre-order</a></li>
+      <li><a href="#visit">Visit us</a></li>
+    </ul>
+    <a class="btn btn-dark" href="#order">Pre-order a cake</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 class="sr">Nano Café, Lucena City</h1>
+    <p class="wordmark" aria-hidden="true">nan<svg class="cup" viewBox="0 0 200 200" role="img" aria-label="">
+        <circle cx="98" cy="104" r="90" fill="#F6F8EF" stroke="#2E1C15" stroke-width="4"/>
+        <path d="M176 80c12-5 18 4 14 13s-13 9-20 6" fill="none" stroke="#2E1C15" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="68" fill="#FBF6EE" stroke="#2E1C15" stroke-width="5"/>
+        <circle cx="100" cy="100" r="56" fill="#8A5634"/>
+        <circle class="art-fill" cx="100" cy="100" r="56" fill="#A86E43"/>
+        <g class="art" fill="none" stroke="#F7EBDB" stroke-width="7" stroke-linecap="round">
+          <path d="M100 146 C100 120 100 90 100 62"/>
+          <path d="M72 120 C86 132 114 132 128 120"/>
+          <path d="M76 106 C88 116 112 116 124 106"/>
+          <path d="M80 92 C90 100 110 100 120 92"/>
+          <path d="M86 78 C94 84 106 84 114 78"/>
+        </g>
+        <circle class="art-fill" cx="100" cy="62" r="9" fill="#F7EBDB"/>
+      </svg></p>
+    <div class="hero-row">
+      <p class="lede">Your cozy corner in Lucena for coffee, cakes and comfort food.</p>
+      <div class="hero-side">
+        <p>Specialty pastries, rice meals and pasta on Jasmin Street. Stay for a slow afternoon, or pre-order a cake for the next celebration.</p>
+        <div class="actions">
+          <a class="btn btn-dark" href="#order">Pre-order a cake</a>
+          <a class="btn btn-line" href="#menu">See the menu</a>
+        </div>
+        <div class="facts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open until 9 PM</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Starmax Building, Jasmin St.</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>100% recommend on Facebook</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="menu-title">What we pour and plate</h2>
+        <p>A few favorites from the counter and the kitchen. Ask the team about today's cakes and pastries.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu categories"></div>
+      <div id="menu-panels"></div>
+      <p class="menu-foot">Prefer delivery? <a href="https://utak.io/store/nanocafe" target="_blank" rel="noopener">Order from our online store</a> or find us on foodpanda.</p>
+    </div>
+  </section>
+
+  <section class="sec story" aria-labelledby="carb-title">
+    <div class="wrap">
+      <svg class="plate" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="180" fill="#3A251C"/>
+        <circle cx="200" cy="200" r="150" fill="#FBF6EE"/>
+        <circle cx="200" cy="200" r="118" fill="none" stroke="#E8DCC9" stroke-width="3"/>
+        <g fill="none" stroke="#E7B65A" stroke-width="9" stroke-linecap="round">
+          <path d="M140 205c20-40 80-50 115-20s10 70-40 70-70-35-45-60 75-15 75 15-40 30-55 10"/>
+          <path d="M130 190c30-55 115-60 140-10"/>
+          <path d="M150 250c25 25 90 25 115-10"/>
+          <path d="M165 175c25-20 70-15 85 10"/>
+        </g>
+        <g fill="#8A4A2B">
+          <rect x="178" y="196" width="16" height="11" rx="3"/>
+          <rect x="222" y="218" width="16" height="11" rx="3"/>
+          <rect x="200" y="168" width="14" height="10" rx="3"/>
+          <rect x="160" y="230" width="14" height="10" rx="3"/>
+        </g>
+        <g fill="#2E1C15"><circle cx="190" cy="185" r="2.4"/><circle cx="232" cy="200" r="2.4"/><circle cx="205" cy="240" r="2.4"/><circle cx="170" cy="212" r="2.4"/><circle cx="246" cy="236" r="2.4"/></g>
+        <circle cx="210" cy="205" r="15" fill="#F2B632"/>
+      </svg>
+      <div>
+        <h2 id="carb-title">The carbonara stays here</h2>
+        <p>Ours is made with egg and cheese, the way it's done in Rome, not with cream. It's at its best straight from the pan and sets as it cools, so we keep it off the delivery menu.</p>
+        <p>Come in, grab a seat, and have it while it's hot.</p>
+        <a class="btn btn-line" href="#visit">Find the café</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec order" id="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <div>
+        <h2 id="order-title">Pre-order cakes and pastries</h2>
+        <p style="margin:18px 0 0;max-width:42ch">Birthdays, office treats, a box for the family. Tell us what you need and when, and we'll confirm by text.</p>
+        <ol class="steps">
+          <li><span>Send your order details with this form.</span></li>
+          <li><span>Our team confirms availability and the total by text or Messenger.</span></li>
+          <li><span>Pick it up at the café on your chosen date.</span></li>
+        </ol>
+      </div>
+
+      <form id="preorder" novalidate>
+        <div id="form-body">
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Mobile number</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required>
+            </div>
+          </div>
+          <div class="field">
+            <span id="what-label" style="display:block;font-weight:600;font-size:15px;margin:0 0 9px">What would you like?</span>
+            <div class="chips" role="radiogroup" aria-labelledby="what-label">
+              <input type="radio" name="what" id="w1" value="Whole cake" checked><label for="w1">Whole cake</label>
+              <input type="radio" name="what" id="w2" value="Box of pastries"><label for="w2">Box of pastries</label>
+              <input type="radio" name="what" id="w3" value="Drinks for a group"><label for="w3">Drinks for a group</label>
+              <input type="radio" name="what" id="w4" value="Something else"><label for="w4">Something else</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="f-date">Pickup date</label>
+              <input id="f-date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="f-time">Pickup time</label>
+              <select id="f-time" name="time">
+                <option>Morning</option><option selected>Afternoon</option><option>Evening (before 9 PM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-notes">Details</label>
+            <textarea id="f-notes" name="notes" placeholder="Flavor, size, message on the cake, number of people"></textarea>
+          </div>
+          <p class="error" id="f-error" role="alert"></p>
+          <button class="btn btn-dark" type="submit" style="width:100%">Send pre-order</button>
+          <p class="form-note">Sample form: in the live version, every pre-order lands in your team's inbox and order list.</p>
+        </div>
+        <div class="sent" id="sent" tabindex="-1">
+          <h3>Pre-order sent</h3>
+          <p style="margin:0">Thanks! Nano Café will text you to confirm availability and the total.</p>
+          <dl id="summary"></dl>
+          <button class="btn btn-line" type="button" id="again">Send another pre-order</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div>
+        <h2 id="visit-title">Come by the café</h2>
+        <div class="info">
+          <div>
+            <h3>Address</h3>
+            <p>Unit 4, Starmax Building, 109 Jasmin Street<br>Zaballero Subdivision, Lucena City, Quezon</p>
+          </div>
+          <div>
+            <h3>Hours</h3>
+            <p>Open until 9 PM</p>
+          </div>
+          <div>
+            <h3>Reach us</h3>
+            <p><a href="tel:+63427855611">(042) 785 5611</a><br><a href="mailto:nanocafeph@gmail.com">nanocafeph@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:30px">
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Nano+Caf%C3%A9+Starmax+Building+Jasmin+Street+Lucena" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-line" href="https://www.facebook.com/nanocafeph/" target="_blank" rel="noopener">Message us</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Map to Nano Café, Lucena" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Starmax+Building+Jasmin+Street+Lucena+City+Quezon&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-mark">nano café</p>
+      <div class="foot-links">
+        <a href="https://www.facebook.com/nanocafeph/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/nanocafeph/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://utak.io/store/nanocafe" target="_blank" rel="noopener">Order online</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Nano Café, Jasmin Street, Lucena City</span>
+      <span>Sample website by <a href="https://daero-labs.vercel.app" target="_blank" rel="noopener">DaeroLabs</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const MENU = [
+    { id:"coffee", label:"Coffee", items:[
+      {n:"Iced Spanish Latte", d:"Espresso, milk and a sweet, creamy finish. A regular's favorite.", t:"Best seller"},
+      {n:"Iced Caramel Macchiato", d:"Vanilla milk, a shot of espresso and caramel drizzle on top."},
+      {n:"Al Pistacchio Flat", d:"A flat white with pistachio. Nutty, smooth and a little sweet."}
+    ]},
+    { id:"frappes", label:"Frappes", items:[
+      {n:"Salted Caramel Frappe", d:"Blended coffee, caramel and a pinch of salt."},
+      {n:"Strawberry Galaxy Frappe", d:"Strawberry cream blend, swirled pink and cold.", t:"Coffee-free"},
+      {n:"Java Chip Frappe", d:"Coffee and chocolate chips blended with ice."}
+    ]},
+    { id:"kitchen", label:"Pasta and meals", items:[
+      {n:"Carbonara", d:"Egg, cheese and black pepper, made the Roman way.", t:"Dine-in only", hot:true},
+      {n:"Aglio Olio", d:"Garlic, olive oil and chili. Simple and very good."},
+      {n:"Italian Sausage Meal", d:"Italian sausage with rice, plated with care."},
+      {n:"Tofu with Special Sauce", d:"Juicy tofu with our house special sauce."},
+      {n:"Egg Drop Sandwich", d:"Soft scrambled egg in toasted bread, for any time of day."}
+    ]},
+    { id:"sweets", label:"Cakes and pastries", items:[
+      {n:"Whole cakes", d:"For birthdays and celebrations. Pre-order a few days ahead.", t:"Pre-order"},
+      {n:"Cake slices", d:"Today's selection is on the counter. Pairs well with any latte."},
+      {n:"Specialty pastries", d:"From our pastry case. Ask the team what's fresh today."}
+    ]}
+  ];
+
+  const tablist = document.querySelector('[role="tablist"]');
+  const panels = document.getElementById('menu-panels');
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  MENU.forEach((cat, i) => {
+    const tab = document.createElement('button');
+    tab.className = 'tab'; tab.type = 'button';
+    tab.setAttribute('role','tab'); tab.id = 'tab-' + cat.id;
+    tab.setAttribute('aria-controls','panel-' + cat.id);
+    tab.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    tab.tabIndex = i === 0 ? 0 : -1;
+    tab.textContent = cat.label;
+    tablist.appendChild(tab);
+
+    const panel = document.createElement('div');
+    panel.className = 'menu-panel'; panel.id = 'panel-' + cat.id;
+    panel.setAttribute('role','tabpanel'); panel.setAttribute('aria-labelledby', tab.id);
+    panel.hidden = i !== 0;
+    panel.innerHTML = cat.items.map(it =>
+      `<div class="item"><h3>${esc(it.n)}</h3>${it.t ? `<span class="tag${it.hot ? ' hot':''}">${esc(it.t)}</span>` : '<span></span>'}<p>${esc(it.d)}</p></div>`
+    ).join('');
+    panels.appendChild(panel);
+  });
+
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  function select(tab){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      const next = tabs[(i + dir + tabs.length) % tabs.length];
+      select(next); next.focus();
+    });
+  });
+
+  // Pre-order form (sample behaviour)
+  const form = document.getElementById('preorder');
+  const dateInput = document.getElementById('f-date');
+  const today = new Date(); today.setDate(today.getDate() + 1);
+  dateInput.min = today.toISOString().slice(0,10);
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const err = document.getElementById('f-error');
+    const missing = [];
+    if (!data.get('name').trim()) missing.push('your name');
+    const digits = data.get('phone').replace(/\D/g,'');
+    if (!/^(09\d{9}|639\d{9})$/.test(digits)) missing.push('a mobile number like 0917 123 4567');
+    if (!data.get('date')) missing.push('a pickup date');
+    if (missing.length){
+      err.textContent = 'Please add ' + missing.join(', ') + '.';
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+    const d = new Date(data.get('date') + 'T00:00');
+    const rows = [
+      ['Name', data.get('name')], ['Mobile', data.get('phone')], ['Order', data.get('what')],
+      ['Pickup', d.toLocaleDateString('en-PH',{weekday:'short', month:'short', day:'numeric'}) + ', ' + data.get('time')]
+    ];
+    if (data.get('notes').trim()) rows.push(['Details', data.get('notes')]);
+    document.getElementById('summary').innerHTML = rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+    document.getElementById('form-body').style.display = 'none';
+    const sent = document.getElementById('sent');
+    sent.style.display = 'block'; sent.focus();
+  });
+  document.getElementById('again').addEventListener('click', () => {
+    form.reset();
+    document.getElementById('sent').style.display = 'none';
+    document.getElementById('form-body').style.display = 'block';
+    document.getElementById('f-name').focus();
+  });
+</script>
+</body>
+</html>
